@@ -1,218 +1,149 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>הרפתקת קריאה – כיתה ה׳</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#141414">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="קריאה · כיתה ה׳">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+Hebrew:wght@500;600;700;800&display=swap">
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>הרפתקת קריאה · כיתה ה׳</title>
+<meta name="theme-color" content="#ffd200">
 <style>
 :root{
-  --bg:#fff6cc; --bg2:#fff1b8; --card:#ffffff; --ink:#141414; --muted:#57502f; --line:#e6d384; --shadow:#141414;
-  --yel:#ffd200; --yel-t:#fff0a0; --gold:#8a6a00; --blk:#141414;
-  --green:#1b8a52; --green-t:#dcf3e6; --orange:#c2531a;
-  --pri-bg:#141414; --pri-fg:#ffd200; --edge:#141414;
-  --display:'Fredoka','Noto Sans Hebrew',system-ui,sans-serif;
-  --hebrew:'Noto Sans Hebrew','Arial Hebrew',system-ui,sans-serif;
-  color-scheme:light;
+  --y:#ffd200;--y2:#ffdf4d;--k:#141414;--k2:#262626;--bg:#fffbe6;--card:#ffffff;
+  --line:#e5dca8;--c:#c99a00;--ok:#1b9e5a;--no:#d63636;--r:20px;--sh:0 6px 20px rgba(20,20,20,.08);
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0e0e0e; --bg2:#131209; --card:#1c1c1c; --ink:#fff6d0; --muted:#c7bb8a; --line:#3b3420; --shadow:#5c4b00;
-    --yel-t:#2b2506; --gold:#ffd200; --green:#62d69d; --green-t:#173d2b; --orange:#ff9d66;
-    --pri-bg:#ffd200; --pri-fg:#141414; --edge:#ffd200; color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0e0e0e; --bg2:#131209; --card:#1c1c1c; --ink:#fff6d0; --muted:#c7bb8a; --line:#3b3420; --shadow:#5c4b00;
-  --yel-t:#2b2506; --gold:#ffd200; --green:#62d69d; --green-t:#173d2b; --orange:#ff9d66;
-  --pri-bg:#ffd200; --pri-fg:#141414; --edge:#ffd200; color-scheme:dark;
-}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:var(--bg) repeating-linear-gradient(90deg,var(--bg) 0 64px,var(--bg2) 64px 128px);color:var(--ink);font-family:var(--display);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-input{font:inherit;color:var(--ink);-webkit-user-select:text;user-select:text}
-.heb{font-family:var(--hebrew)}
-.app{max-width:560px;margin:0 auto;min-height:100%;padding-block:16px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
-.t-y{--c:#141414;--ct:var(--yel);--ink:#141414;--muted:#4d4300;--card:#fffbe6;--line:#d6bb3a;--shadow:#141414;color:#141414}
-.t-k{--c:var(--yel);--ct:#141414;--ink:#fff6d0;--muted:#d4c896;--card:#262626;--line:#4a4126;--shadow:var(--yel);color:#fff6d0}
-.hello{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#141414;color:#ffd200;border-radius:28px;padding:18px 20px 26px}
-.hello::before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;border:3px solid rgba(255,210,0,.16);left:-70px;top:-40px;pointer-events:none}
-.hello::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,#ffd200 0 22px,#141414 22px 44px)}
-.hello .kick{margin:0 0 2px;font-size:15px;font-weight:700;color:#d9c77a;letter-spacing:.02em}
-.hello h1{margin:0;font-size:32px;line-height:1.2;font-weight:800}
-.hello p.sub{margin:4px 0 0;font-size:18px;color:#f3e7b4}
-.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px 6px 12px;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;flex-shrink:0}
-.pill svg{width:26px;height:26px}
-.hello .pill{position:relative;z-index:1;background:#ffd200;border-color:#ffd200;color:#141414}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile{background:var(--ct);border-radius:26px;min-height:172px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;box-shadow:0 5px 0 var(--shadow);transition:transform .1s;border:2px solid var(--edge)}
-.tile:active{transform:translateY(4px);box-shadow:0 1px 0 var(--shadow)}
-.tile .glyph{font-size:50px;line-height:1.2;font-weight:800;color:var(--c);min-height:62px;display:flex;align-items:center}
-.tile .tt{font-size:21px;font-weight:800}
-.tile .td{display:block;font-size:14px;color:var(--muted);line-height:1.35}
-.tile.wide{grid-column:1/-1;min-height:110px;flex-direction:row;gap:14px}
-.tile.album{background:#141414 repeating-linear-gradient(90deg,#141414 0 18px,#1f1c10 18px 36px)}
-.sec{margin:6px 4px -4px;font-size:16px;font-weight:700;color:var(--muted)}
-.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.ghost{border:2px dashed var(--line);border-radius:16px;padding:12px 16px;font-size:16px;color:var(--muted);min-height:48px}
-.note{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:12px 16px;font-size:15px;line-height:1.45;color:var(--muted);margin:0}
-.round{width:52px;height:52px;border-radius:26px;background:var(--card);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.round svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.bar{display:flex;align-items:center;gap:12px}
-.bar .bt{flex:1;margin:0;text-align:center;font-size:23px;font-weight:800}
-.dots{flex:1;display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
-.dot{width:14px;height:14px;border-radius:7px;background:var(--line)}
-.dot.done{background:var(--ink)}
-.dot.now{background:var(--yel);box-shadow:0 0 0 3px var(--ink) inset}
-.prompt{position:relative;background:var(--ct);border:2px solid var(--edge);border-radius:30px;padding:18px 16px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:210px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--k);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100dvh}
+#app{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+.heb{font-family:"Rubik","Heebo",system-ui,Arial,sans-serif}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.hello{background:var(--y);border-radius:var(--r);padding:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:var(--sh);margin-bottom:18px;position:relative;overflow:hidden}
+.hello .kick{margin:0 0 4px;font-weight:700;font-size:.9rem;opacity:.85}
+.hello h1{margin:0;font-size:1.8rem;line-height:1.2}
+.hello .sub{margin:4px 0 0;font-weight:600;opacity:.9}
+.pill{background:#fff;border:2px solid var(--k);border-radius:999px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:1.1rem;flex-shrink:0}
+.pill svg{width:22px;height:22px}
+.sec{font-weight:800;font-size:1.05rem;margin:18px 4px 10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;align-items:center;gap:12px;text-align:right;padding:16px;border-radius:var(--r);box-shadow:var(--sh);border:2px solid var(--k);transition:transform .08s}
+.tile:active{transform:scale(.98)}
+.tile.wide{grid-column:1 / -1}
+.t-y{background:var(--y);color:var(--k)}
+.t-k{background:var(--k);color:#fff}
+.glyph{font-size:2rem;line-height:1;flex-shrink:0}
+.tt{font-size:1.15rem;font-weight:800}
+.td{font-size:.82rem;opacity:.85;display:block;margin-top:2px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.nq{background:#fff;border:2px solid var(--k);border-radius:999px;padding:8px 14px;display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.nq b{font-size:1.2rem;line-height:1}
+.ghost{background:transparent;border:2px solid var(--k);border-radius:999px;padding:8px 14px;font-weight:700}
+.round{width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid var(--k);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.round svg{width:22px;height:22px;fill:none;stroke:var(--k);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.bt{margin:0;font-size:1.2rem;font-weight:800;text-align:center}
+.dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dot.done{background:var(--ok)}
+.dot.now{background:var(--k);transform:scale(1.25)}
+.prompt{border-radius:var(--r);padding:22px;border:2px solid var(--k);box-shadow:var(--sh);position:relative;margin-bottom:14px;min-height:120px;display:flex;flex-direction:column;justify-content:center}
 .prompt .say{position:absolute;top:12px;left:12px}
-.flashword{font-size:clamp(46px,13vw,66px);font-weight:800;line-height:1.6}
-.hidden-q{font-size:96px;font-weight:800;color:var(--c);line-height:1.2}
-.q{margin:0;text-align:center;font-size:23px;font-weight:800;line-height:1.5}
-.opts{display:grid;gap:12px}
-.c1{grid-template-columns:1fr}
-.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.opt{background:var(--card);border:3px solid var(--line);border-radius:24px;min-height:100px;padding:8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 5px 0 var(--shadow);transition:transform .1s,background .15s}
-.opt:active{transform:translateY(4px);box-shadow:0 1px 0 var(--shadow)}
-.opt.wordmid{font-size:28px;font-weight:800;min-height:96px;line-height:1.5}
-.opt.txt{font-size:22px;font-weight:700;min-height:70px;line-height:1.6;padding:10px 16px}
-.opt.ok{border-color:var(--green);background:var(--green-t);box-shadow:0 5px 0 var(--green)}
-.opt.no{opacity:.35;animation:shake .4s}
-.sentence{margin:0;font-size:29px;line-height:1.9;font-weight:800;text-align:center;padding:10px 44px 0}
-.story-t{margin:0;font-size:24px;font-weight:800;color:var(--c);text-align:center;padding:4px 48px 0}
-.story{margin:0;font-size:21px;line-height:2.0;font-weight:600;text-align:right;align-self:stretch}
-.sq{margin:0;text-align:center;font-size:24px;font-weight:800;line-height:1.6;background:var(--yel-t);border:3px solid var(--ink);border-radius:22px;padding:10px 14px}
-.quizq{margin:0;font-size:27px;line-height:1.75;font-weight:800;text-align:center;padding:14px 46px 4px}
-.qn{font-size:16px;color:var(--muted);font-weight:700;text-align:center;margin:0}
-.tip{margin:0;text-align:center;font-size:17px;color:var(--muted);line-height:1.6}
-.fb{margin:0;min-height:40px;text-align:center;font-size:26px;font-weight:800;color:var(--green)}
-.fb.try{color:var(--orange)}
-.fact{background:var(--ct);border:2px solid var(--edge);border-radius:22px;padding:12px 16px;font-size:20px;line-height:1.8;font-weight:600;text-align:center;animation:pop .35s}
-.fact b{display:block;font-size:18px;font-weight:800}
-.factbox{display:flex;flex-direction:column;gap:12px}
-.factbox .btn{flex:none}
-.again{align-self:center;min-height:52px;border-radius:18px;border:2px solid var(--line);background:var(--card);padding:8px 18px;font-size:19px;font-weight:700;box-shadow:0 3px 0 var(--shadow)}
-.wait{min-height:120px;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--muted);font-weight:700;text-align:center}
-.tower{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 40px 0;width:100%}
-.tline{margin:0;font-size:24px;line-height:1.8;font-weight:700;color:var(--muted);text-align:center;opacity:.8}
-.tline.now{font-size:30px;color:var(--ink);opacity:1}
-.timer{font-size:60px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--c);line-height:1.2}
-.btn{flex:1;min-width:140px;min-height:62px;border-radius:20px;font-size:22px;font-weight:800;background:var(--card);border:3px solid var(--line);box-shadow:0 5px 0 var(--shadow)}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--shadow)}
-.btn.primary{background:var(--pri-bg);color:var(--pri-fg);border-color:var(--pri-bg)}
-.btn.go{background:#ffd200;color:#141414;border-color:#141414}
-.big-msg{margin:0;font-size:28px;font-weight:800;text-align:center;line-height:1.5}
-.record{color:var(--orange)}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
-.ok{animation:pop .35s}
-.end{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding-top:24px}
-.end h1{margin:0;font-size:34px;font-weight:800;line-height:1.35}
-.balls{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:340px}
-.balls svg{width:56px;height:56px}
-.score{font-size:24px;font-weight:700;color:var(--muted);margin:0}
-.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%}
-.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
-.confetti span{position:absolute;top:-24px;width:11px;height:16px;border-radius:3px;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
-.panel{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
-.panel h3{margin:0;font-size:22px}
-.panel p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
-.badge{display:inline-block;background:var(--yel-t);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;margin-inline-start:6px}
-.input-row{display:flex;gap:10px;flex-wrap:wrap}
-.name-input{flex:1;min-width:180px;min-height:54px;border-radius:16px;border:2px solid var(--line);background:var(--bg);padding:10px 14px;font-size:20px;font-weight:700}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:6px}
-.seg button{min-height:54px;border-radius:16px;font-size:19px;font-weight:700}
-.seg button[aria-pressed="true"]{background:var(--pri-bg);color:var(--pri-fg)}
-.small{flex:1;min-height:50px;border-radius:16px;border:2px solid var(--line);font-size:17px;font-weight:600;background:var(--bg)}
-.prog{width:100%;border-collapse:collapse;font-size:16px}
-.prog td{padding:8px 4px;border-bottom:1px solid var(--line)}
-.prog td:last-child{text-align:left;font-variant-numeric:tabular-nums;color:var(--muted)}
-.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:4px}
-.meter i{display:block;height:100%;background:var(--gold)}
-.steps{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.5;color:var(--muted)}
-.steps b{color:var(--ink)}
-.modal{position:fixed;inset:0;z-index:20;background:rgba(10,10,10,.65);display:flex;align-items:center;justify-content:center;padding:24px 16px}
-.sheet{width:100%;max-width:420px;background:var(--card);border:2px solid var(--edge);border-radius:30px;padding:24px 18px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;box-shadow:0 12px 0 var(--shadow);animation:pop .3s}
-.sheet .face{font-size:64px;line-height:1}
-.sheet h2{margin:0;font-size:28px;font-weight:800}
-.sheet p{margin:0;font-size:17px;color:var(--muted)}
-.sheet .btn{width:100%;flex:none}
-@media (prefers-reduced-motion: reduce){
-  .sheet,.opt.no,.ok,.fact,.catch{animation:none}
-  .confetti{display:none}
-  .tile,.opt{transition:none}
+.flashword,.plainword{font-size:3rem;font-weight:800;text-align:center;margin:10px 0}
+.hidden-q{font-size:3.5rem;font-weight:800;text-align:center;margin:8px 0}
+.again,.hint{align-self:center;background:#fff;color:var(--k);border:2px solid var(--k);border-radius:999px;padding:6px 14px;font-weight:700;margin-top:6px}
+.pointed{text-align:center;font-size:1.6rem;font-weight:700;margin-top:8px;opacity:.9}
+.sentence{font-size:1.65rem;font-weight:700;line-height:1.55;text-align:center;margin:10px 0}
+.story-t{margin:0 0 8px;font-size:1.35rem;font-weight:800}
+.story{margin:0;font-size:1.2rem;line-height:1.65}
+.qn{margin:10px 0 4px;font-size:.9rem;font-weight:700;opacity:.75}
+.sq,.quizq{margin:0 0 10px;font-size:1.3rem;font-weight:800;line-height:1.4}
+.q{text-align:center;font-size:1.2rem;font-weight:800;margin:8px 0 12px}
+.opts{display:grid;gap:10px}
+.opts.c1{grid-template-columns:1fr}
+.opts.c2{grid-template-columns:1fr 1fr}
+.opts.c3{grid-template-columns:repeat(3,1fr)}
+.opt{background:#fff;border:2px solid var(--k);border-radius:16px;padding:14px;font-weight:700;font-size:1.15rem;box-shadow:0 3px 0 var(--k);transition:transform .06s}
+.opt:active{transform:translateY(2px)}
+.opt.emo{font-size:2.4rem;padding:18px}
+.opt.ok{background:#d9f7e6;border-color:var(--ok);box-shadow:0 3px 0 var(--ok)}
+.opt.no{background:#fde4e4;border-color:var(--no);box-shadow:0 3px 0 var(--no);opacity:.75}
+.fb{text-align:center;font-weight:800;font-size:1.2rem;min-height:1.6em;margin:14px 0 0;color:var(--ok)}
+.fb.try{color:var(--no)}
+.factbox{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.fact{border:2px solid var(--k);border-radius:16px;padding:14px;font-size:1.05rem;line-height:1.5}
+.fact b{display:block;margin-bottom:4px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.btn{background:#fff;border:2px solid var(--k);border-radius:16px;padding:12px 20px;font-weight:800;font-size:1.05rem;box-shadow:0 3px 0 var(--k)}
+.btn.primary{background:var(--y)}
+.btn.go{background:var(--ok);color:#fff;border-color:#0e6b3b;box-shadow:0 3px 0 #0e6b3b}
+.tower .tline{margin:4px 0;font-size:1.35rem;opacity:.65;text-align:center}
+.tower .tline.now{opacity:1;font-weight:800;font-size:1.55rem}
+.timer{text-align:center;font-size:2.8rem;font-weight:900;font-variant-numeric:tabular-nums;margin-top:8px}
+.big-msg{text-align:center;font-size:1.35rem;font-weight:800;margin:8px 0}
+.big-msg.record{color:var(--c)}
+.tip,.note{text-align:center;font-size:.9rem;opacity:.8;margin:10px 0 0}
+.end{text-align:center;background:#fff;border:2px solid var(--k);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
+.end h1{margin:0 0 12px;font-size:1.7rem}
+.balls{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0}
+.balls svg{width:28px;height:28px}
+.score{font-size:1.2rem;font-weight:800}
+.catch{border:2px solid var(--k);border-radius:18px;padding:16px;margin:14px 0}
+.catch .ce{font-size:3rem}
+.catch .cn{font-size:1.25rem;font-weight:800}
+.coll{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{border:2px solid var(--k);border-radius:16px;padding:12px 8px;text-align:center;background:#fff;display:flex;flex-direction:column;gap:4px}
+.card.no{background:#f3f0e0;opacity:.65;border-style:dashed}
+.card .ce{font-size:2rem}
+.card .cn{font-weight:800;font-size:.95rem}
+.card .cs{font-size:.78rem;opacity:.8}
+.panel{background:#fff;border:2px solid var(--k);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.panel h3{margin:0 0 8px;font-size:1.1rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel p{margin:0 0 10px;font-size:.92rem;line-height:1.45}
+.badge{background:var(--y);border:1.5px solid var(--k);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}
+.prog{width:100%;border-collapse:collapse;font-size:.9rem}
+.prog td{padding:8px 4px;border-bottom:1px solid #eee}
+.meter{height:6px;background:#eee;border-radius:999px;overflow:hidden;margin-top:4px}
+.meter i{display:block;height:100%;background:var(--ok)}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:10px;border-radius:12px;border:2px solid var(--k);background:#fff;font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--y)}
+.small{background:var(--k);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700}
+.input-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.name-input{flex:1;min-width:160px;padding:12px 14px;border:2px solid var(--k);border-radius:14px;font-size:1.1rem;font-weight:700;background:#fff}
+.modal{position:fixed;inset:0;background:rgba(20,20,20,.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:100}
+.sheet{background:#fff;border:3px solid var(--k);border-radius:24px;padding:24px;max-width:400px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.sheet .face{font-size:3rem}
+.sheet h2{margin:0;font-size:1.5rem}
+.sheet p{margin:0;opacity:.85}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti span{position:absolute;top:-12px;width:10px;height:14px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+.wait{text-align:center;font-size:2.4rem}
+@media (max-width:480px){
+  .tiles{grid-template-columns:1fr}
+  .opts.c3{grid-template-columns:1fr}
 }
-.nq{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:6px 14px;border-radius:26px;background:var(--card);border:2px solid var(--line);font-size:18px;font-weight:700}
-.nq b{font-size:24px;color:var(--gold)}
-.bar .nq{min-height:52px;padding:4px 12px;font-size:22px}
-.hint{align-self:center;min-height:48px;border-radius:16px;border:2px dashed var(--line);padding:6px 16px;font-size:17px;font-weight:700;color:var(--muted);background:var(--card)}
-.plainword{font-size:clamp(48px,14vw,76px);font-weight:800;line-height:1.5}
-.pointed{font-size:28px;color:var(--muted);font-weight:700}
-.opt.emo{font-size:68px;min-height:126px;line-height:1.1}
-.catch{border:2px solid var(--edge);border-radius:28px;padding:16px 20px;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;animation:pop .5s;background:var(--ct)}
-.catch .ce{font-size:72px;line-height:1.1}
-.catch .cn{font-size:28px;font-weight:800}
-.catch .ct{font-size:18px;color:var(--muted)}
-.coll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.card{border:2px solid var(--edge);border-radius:20px;min-height:124px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;text-align:center;background:var(--ct);box-shadow:0 4px 0 var(--shadow)}
-.card .ce{font-size:42px;line-height:1.2}
-.card .cn{font-size:15px;font-weight:800;line-height:1.3}
-.card .cs{font-size:12px;color:var(--muted);line-height:1.3}
-.card.no{background:var(--card);border:2px dashed var(--line);box-shadow:none;opacity:.6}
 </style>
-</head><body>
-<div class="app" id="app" dir="rtl"></div>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
 <script>
 (function(){
+var GRADE_LABEL='כִּתָּה ה׳';
 var STORAGE_PREFIX='eliya-g5-';
-var GRADE_LABEL='כיתה ה׳';
 
-function makeTower(pairs){return pairs;}
-function makeGroups(groups){return groups;}
-function makeCloze(items){return items;}
-function makeStories(items){return items;}
-function makeQuiz(items){return items;}
-function makePlain(items){return items;}
+function makeCloze(a){return a;}
+function makeStories(a){return a;}
+function makeQuiz(a){return a;}
+function makePlain(a){return a;}
+function makeGroups(a){return a;}
 
-/* 20 משפטים מורכבים להתקפה מתפרצת */
-var TOWER=makeTower([
- ['הַקְּבוּצָה הִתְאַמְּנָה בְּהַתְמָדָה, וְלָכֵן הִצְלִיחָה לְהַפְתִּיעַ אֶת הַיְּרִיבָה.','הקבוצה התאמנה בהתמדה, ולכן הצליחה להפתיע את היריבה.'],
- ['לַמְרוֹת הַגֶּשֶׁם הַשּׁוֹטֵף, הָאוֹהֲדִים נִשְׁאֲרוּ בַּיָּצִיעַ וְעוֹדְדוּ בְּהִתְלַהֲבוּת.','למרות הגשם השוטף, האוהדים נשארו ביציע ועודדו בהתלהבות.'],
- ['הַמְּאַמֵּן בִּקֵּשׁ לְשַׁנֵּן אֶת הַטַּקְטִיקָה לִפְנֵי שֶׁיִּשְׁרֹק לִפְתִיחַת הַמַּחֲצִית.','המאמן ביקש לשנן את הטקטיקה לפני שישרוק לפתיחת המחצית.'],
- ['מְסִירָה מְדֻיֶּקֶת בַּזְּמַן הַנָּכוֹן פּוֹתַחַת פְּעָרִים בַּהֲגָנָה הַצְּפוּפָה.','מסירה מדויקת בזמן הנכון פותחת פערים בהגנה הצפופה.'],
- ['כְּשֶׁהַשּׁוֹעֵר מְרַכֵּז מַבָּט, הוּא מְצַלֵּם בְּרֹאשׁוֹ אֶת זָוִית הַבְּעִיטָה.','כשהשוער מרכז מבט, הוא מצלם בראשו את זווית הבעיטה.'],
- ['הַקַּפְּטֶן הִרְגִּיעַ אֶת חֲבֵרָיו, כִּי יָדַע שֶׁפַּנִּיקָה מַחֲלִישָׁה אֶת הַשִּׁקּוּל.','הקפטן הרגיע את חבריו, כי ידע שפניקה מחלישה את השיקול.'],
- ['בְּעִקְבוֹת הַמַּהֲלָךְ הַמַּבְרִיק, הִתְעוֹרְרָה תִּקְוָה חֲדָשָׁה בְּקֶרֶב הַשַּׂחְקָנִים.','בעקבות המהלך המבריק, התעוררה תקווה חדשה בקרב השחקנים.'],
- ['אִם נִשְׁמֹר עַל מִשְׁמַעַת טַקְטִית, נוּכַל לְצַמְצֵם אֶת הַפַּעַר בַּתּוֹצָאָה.','אם נשמור על משמעת טקטית, נוכל לצמצם את הפער בתוצאה.'],
- ['הַפָּרָשָׁן צִיֵּן שֶׁהַשְּׁלִיטָה בַּמֶּרְכָּז הִכְרִיעָה אֶת קֶצֶב הַהִתְמוֹדְדוּת.','הפרשן ציין שהשליטה במרכז הכריעה את קצב ההתמודדות.'],
- ['הַחֲלוּץ הִמְתִּין לְהִזְדַּמְּנוּת, וּבְרֶגַע הַמַּכְרִיעַ הִסִּיט אֶת הַכַּדּוּר לַפִּנָּה.','החלוץ המתין להזדמנות, וברגע המכריע הסיט את הכדור לפינה.'],
- ['תַּרְבּוּת הַסְּפּוֹרְט מְחַיֶּבֶת כָּבוֹד לַיָּרִיב, גַּם כְּשֶׁהַתּוֹצָאָה מְאַכְזֶבֶת.','תרבות הספורט מחייבת כבוד ליריב, גם כשהתוצאה מאכזבת.'],
- ['בְּמִגְרָשׁ הַבֵּיתִי, הַתְּמִיכָה הַקּוֹלָנִית מַעֲנִיקָה לַשַּׂחְקָנִים תְּנוּפָה נוֹסֶפֶת.','במגרש הביתי, התמיכה הקולנית מעניקה לשחקנים תנופה נוספת.'],
- ['הַשּׁוֹפֵט הִכְרִיעַ בְּקֹר רוּחַ, אַף שֶׁהַקָּהָל מִחָה בְּקוֹל רָם.','השופט הכריע בקור רוח, אף שהקהל מיחה בקול רם.'],
- ['הִתְאוֹשְׁשׁוּת מְהִירָה מִפְּצִיעָה תּוֹלָה בְּשִׁקּוּם מְבֻקָּר וּבְסַבְלָנוּת.','התאוששות מהירה מפציעה תלויה בשיקום מבוקר ובסבלנות.'],
- ['שִׁיתּוּף פְּעֻלָּה עִקְבִי גּוֹבֵר עַל כִּשָּׁרוֹן אִישִׁי שֶׁאֵינוֹ מְלֻכָּד.','שיתוף פעולה עקבי גובר על כישרון אישי שאינו מלוכד.'],
- ['הָאַרְכִיוֹן הַהִיסְטוֹרִי שׁוֹמֵר עֵדֻיּוֹת נְדִירוֹת עַל תּוֹלְדוֹת הַמּוֹעֲדוֹן.','הארכיון ההיסטורי שומר עדויות נדירות על תולדות המועדון.'],
- ['כְּדֵי לְהַשִּׂיג הֶישֵּׂג מַרְשִׁים, יֵשׁ לְשַׁלֵּב בֵּין דִּמְיוֹן לְעֲבוֹדָה קָשָׁה.','כדי להשיג הישג מרשים, יש לשלב בין דמיון לעבודה קשה.'],
- ['בְּמַהֲלַךְ הַהַאֲרָכָה, הָעֲיֵפוּת הִכְבִּידָה עַל הַצְּעָדִים, אֲבָל הַנְּחִישׁוּת נִשְׁאֲרָה.','במהלך ההארכה, העייפות הכבידה על הצעדים, אבל הנחישות נשארה.'],
- ['הַמִּתְנַדְּבִים אִרגְּנוּ טוּרְנִיר קְהִילָתִי שֶׁחִבֵּר בֵּין שְׁכוּנוֹת שׁוֹנוֹת בָּעִיר.','המתנדבים ארגנו טורניר קהילתי שחיבר בין שכונות שונות בעיר.'],
- ['כָּל עוֹנָה חֲדָשָׁה מְזַמֶּנֶת אֶתְגָּרִים שֶׁלֹּא הִכַּרְנוּ בַּעֲבוֹר.','כל עונה חדשה מזמנת אתגרים שלא הכרנו בעבר.']
-]);
+var TOWER=[
+  ['הַקְּבוּצָה הִתְאַמְּנָה בְּרְצִינוּת לִקְרַאת הַמִּשְׂחָק הַמַּכְרִיעַ בַּמִּגְרָשׁ הַבֵּיתִי','הקבוצה התאמנה ברצינות לקראת המשחק המכריע במגרש הביתי'],
+  ['הַמְּאַמֵּן הִסְבִּיר אֶת הַטַּקְטִיקָה הַחֲדָשָׁה לִפְנֵי שְׁרִיקַת הַפְּתִיחָה','המאמן הסביר את הטקטיקה החדשה לפני שריקת הפתיחה'],
+  ['הַקָּהָל בַּיָּצִיעַ עוֹדֵד בְּהִתְלַהֲבוּת עַד שְׁרִיקַת הַסִּיּוּם','הקהל ביציע עודד בהתלהבות עד שריקת הסיום'],
+  ['תֵּאוּם טוֹב בֵּין הַשּׁוֹעֵר לַהֲגָנָה מָנַע סְפִיגָה בְּרֶגַע מַכְרִיעַ','תיאום טוב בין השוער להגנה מנע ספיגה ברגע מכריע']
+];
 
-/* 30 קבוצות מילים דומות למשחק העיניים של השוער */
 var GROUPS=makeGroups([
- [['הִתְמָדָה','התמדה'],['הַתְמָדָה','התמדה'],['הִתְמַדְנוּ','התמדנו'],['מַתְמִידִים','מתמידים']],
- [['טַקְטִיקָה','טקטיקה'],['טַקְטִי','טקטי'],['טִקְטוּק','טקטוק'],['טַקְטִיקוֹת','טקטיקות']],
- [['הִתְמוֹדְדוּת','התמודדות'],['מִתְמוֹדֵד','מתמודד'],['הִתְמַדּוּת','התמדות'],['מַדּוֹת','מדות']],
+ [['הִתְמָדָה','התמדה'],['הִתְמוֹדֵד','מתמודד'],['הִתְמַדּוּת','התמדות'],['מַדּוֹת','מדות']],
  [['הַכְרָעָה','הכרעה'],['מַכְרִיעַ','מכריע'],['הֶכְרֵחִי','הכרחי'],['הַקְרָאָה','הקראה']],
  [['מְחָאָה','מחאה'],['מִחָה','מיחה'],['מְחִיאָה','מחיאה'],['מַחֲנֶה','מחנה']],
  [['שִׁקּוּם','שיקום'],['מְשֻׁקָּם','משוקם'],['שִׁקּוּעַ','שיקוע'],['קִיּוּם','קיום']],
@@ -256,4 +187,648 @@ var CLOZE=makeCloze([
  {s:['מְחַבֵּר הַמַּאֲמָר הִבִּיא ___ לְטַעֲנָתוֹ כְּדֵי לְשַׁכְנֵעַ אֶת הַקּוֹרְאִים.','מחבר המאמר הביא ___ לטענתו כדי לשכנע את הקוראים.'],a:['רְאָיָה','ראיה'],w:[['אֲרוּחָה','ארוחה'],['מַדְרֵגָה','מדרגה']]},
  {s:['הַ___ הַטַּקְטִית שֶׁל הַקְּבוּצָה הִתְבַּסְּסָה עַל לַחַץ גָּבוֹהַּ.','ה___ הטקטית של הקבוצה התבססה על לחץ גבוה.'],a:['אִסְטְרָטֶגְיָה','אסטרטגיה'],w:[['אֶנְצִיקְלוֹפֶדְיָה','אנציקלופדיה'],['אֲרִיזָה','אריזה']]},
  {s:['בְּסוֹף הַטּוּרְנִיר הֻעֲנַק גְּבִיעַ לַ___ הַמְּצֻטַּיֶּנֶת.','בסוף הטורניר הוענק גביע ל___ המצטיינת.'],a:['נִבְחֶרֶת','נבחרת'],w:[['מַחְלֶקֶת','מחלקת'],['מִסְפָּרָה','מספרה']]},
- {s:['הַ___ בֵּין הַשּׂוֹעֵר לַהֲגָנָה הִצִּיל אֶת הַקְּבוּצָה מִסְּפִיגָה.','ה___ בין השוער להגנה הציל את הקבוצה מספיגה.'],a:['תֵּאוּם','תיאום'],w:[['תִּ
+ {s:['הַ___ בֵּין הַשּׂוֹעֵר לַהֲגָנָה הִצִּיל אֶת הַקְּבוּצָה מִסְּפִיגָה.','ה___ בין השוער להגנה הציל את הקבוצה מספיגה.'],a:['תֵּאוּם','תיאום'],w:[['תִּקּוּן','תיקון'],['תֵּאוּר','תיאור']]},
+ {s:['קְרִיאָה בִּקּוֹרְתִית מְסַיַּעַת לְ___ אֶת הַמֵּידָע בְּצוּרָה אֲמִינָה.','קריאה ביקורתית מסייעת ל___ את המידע בצורה אמינה.'],a:['לְאִמֵּת','לאמת'],w:[['לְהַמְתִּין','להמתין'],['לְהַקְפִּיא','להקפיא']]},
+ {s:['מִשְׁפָּט ___ מְחַבֵּר בֵּין רַעְיוֹנוֹת וּמַבְהִיר אֶת הַקֶּשֶׁר בֵּינֵיהֶם.','משפט ___ מחבר בין רעיונות ומבהיר את הקשר ביניהם.'],a:['מְקַשֵּׁר','מקשר'],w:[['מְקֻפָּל','מקופל'],['מְכֻבָּס','מכובס']]},
+ {s:['הַ___ הַשִּׁפּוּטִית נֶעֶזְרָה בְּהִלּוּךְ חוֹזֵר לְבִרּוּר הַמַּהֲלָךְ.','ה___ השיפוטית נעזרה בהילוך חוזר לבירור המהלך.'],a:['וַעֲדָה','ועדה'],w:[['עֲגָלָה','עגלה'],['בְּרֵכָה','בריכה']]},
+ {s:['עִקָּרוֹן הַ___ מְחַיֵּב לָתֵת הִזְדַּמְּנוּת שָׁוָה לְכָל מִשְׁתַּתֵּף.','עיקרון ה___ מחייב לתת הזדמנות שווה לכל משתתף.'],a:['הֲגִינוּת','הגינות'],w:[['הַדְפָּסָה','הדפסה'],['הַשְׁקָאָה','השקאה']]},
+ {s:['הַ___ הַכַּלְכָּלִית שֶׁל כַּרְטִיסִים מְאֻבְסֶדֶת מְאַפְשֶׁרֶת לְמִשְׁפָּחוֹת לְהִשְׁתַּתֵּף.','ה___ הכלכלית של כרטיסים מסובסדת מאפשרת למשפחות להשתתף.'],a:['הַנְגָשָׁה','הנגשה'],w:[['הַגְבָּלָה','הגבלה'],['הַרְדָּמָה','הרדמה']]},
+ {s:['בְּטֶקְסְט עִיּוּנִי, כּוֹתֶרֶת מִשְׁנֶה ___ אֶת הַקּוֹרֵא לְנוֹשֵׂא הַפִּסְקָה.','בטקסט עיוני, כותרת משנה ___ את הקורא לנושא הפסקה.'],a:['מְכִינָה','מכינה'],w:[['מְנַקָּה','מנקה'],['מְקַשֶּׁטֶת','מקשטת']]},
+ {s:['הַ___ שֶׁל הַשּׂוֹעֵר עַל הַקַּו הִשְׁאִירָה אֶת הַיְּרִיבָה בְּלִי מַעֲנֶה.','ה___ של השוער על הקו השאירה את היריבה בלי מענה.'],a:['עֲמִידָה','עמידה'],w:[['עֲבִירָה','עבירה'],['עֲגִילָה','עגילה']]},
+ {s:['לְפִי הַ___, הַמִּשְׂחָק הַבָּא יִתְקַיֵּם בְּשַׁבָּת בָּעֶרֶב.','לפי ה___, המשחק הבא יתקיים בשבת בערב.'],a:['לוּחַ הַזְּמַנִּים','לוח הזמנים'],w:[['סֵפֶר הַמַּתְכּוֹנִים','ספר המתכונים'],['מַד הַחֹם','מד החום']]},
+ {s:['הַ___ בַּקְּבוּצָה הִתְבַּטֵּא בְּכָךְ שֶׁהַחֲבֵרִים חִפּוּ אֶחָד עַל הַשֵּׁנִי.','ה___ בקבוצה התבטא בכך שהחברים חיפו אחד על השני.'],a:['אֶחְוָה','אחווה'],w:[['אַשְׁפָּה','אשפה'],['אֶבְנֵט','אבנט']]},
+ {s:['מַבָּט ___ בְּמַפַּת הַמִּגְרָשׁ חוֹשֵׂף דְּפוּסִים חוֹזְרִים.','מבט ___ במפת המגרש חושף דפוסים חוזרים.'],a:['מְעַמֵּק','מעמק'],w:[['מְבֻלְבָּל','מבולבל'],['מְחֻסְפָּס','מחוספס']]},
+ {s:['הַ___ שֶׁל הַקֶּטַע מְסַכֶּמֶת אֶת הַמַּסְקָנָה הָעִיקָּרִית בְּמִשְׁפָּט אֶחָד.','ה___ של הקטע מסכמת את המסקנה העיקרית במשפט אחד.'],a:['שׁוּרַת הַסִּיּוּם','שורת הסיום'],w:[['רְשִׁימַת הַקְּנִיּוֹת','רשימת הקניות'],['תַּחֲנַת הַדֶּלֶק','תחנת הדלק']]},
+ {s:['הַ___ הַמִּקְצוֹעִית מַדְגִּישָׁה שֶׁהַתְּנוּעָה בְּלִי כַּדּוּר חֲשׁוּבָה לֹא פָּחוֹת.','ה___ המקצועית מדגישה שהתנועה בלי כדור חשובה לא פחות.'],a:['פַּרְשָׁנוּת','פרשנות'],w:[['פַּרְסֹמֶת','פרסומת'],['פְּרוֹצֶדוּרָה','פרוצדורה']]},
+ {s:['כְּשֶׁיֵּשׁ ___ בֵּין הַשַּׂחְקָנִים, הַקְּבוּצָה מִתְגַּבֶּרֶת גַּם עַל מִכְשׁוֹלִים.','כשיש ___ בין השחקנים, הקבוצה מתגברת גם על מכשולים.'],a:['אֵימֻן','אימון'],w:[['אִמּוּן','אימון'],['אֵימָה','אימה']]},
+ {s:['הַ___ הַחִנּוּכִית שֶׁל הַמּוֹעֲדוֹן מְלַוָּה צְעִירִים בַּלִּמּוּדִים וּבַסְּפּוֹרְט.','ה___ החינוכית של המועדון מלווה צעירים בלימודים ובספורט.'],a:['מִסְגֶּרֶת','מסגרת'],w:[['מִסְפֶּרֶת','מספרת'],['מִקְלַחַת','מקלחת']]},
+ {s:['תְּגוּבָה ___ שֶׁל הַשּׂוֹעֵר מָנְעָה שַׁעַר בַּטּוּחַ בַּדַּקּוֹת הַסִּיּוּם.','תגובה ___ של השוער מנעה שער בטוח בדקות הסיום.'],a:['אִינְסְטִינְקְטִיבִית','אינסטינקטיבית'],w:[['אֲדִיבָה','אדיבה'],['אִטִּית','איטית']]},
+ {s:['בְּסִכּוּם הָעוֹנָה, נִתַּן לְ___ אֶת הַהִתְקַדְּמוּת לְפִי מַדָּדִים בְּרוּרִים.','בסיכום העונה, ניתן ל___ את ההתקדמות לפי מדדים ברורים.'],a:['לְהַעֲרִיךְ','להעריך'],w:[['לְהַבְרִיחַ','להבריח'],['לְהַגְלִיד','להגליד']]},
+ {s:['הַ___ הַמִּתְחַדֶּשֶׁת בֵּין הַדּוֹרוֹת שׁוֹמֶרֶת עַל זִכְרוֹן הַמִּשְׂחָק.','ה___ המתחדשת בין הדורות שומרת על זיכרון המשחק.'],a:['זִיקָה','זיקה'],w:[['זְרִיקָה','זריקה'],['זְמִירָה','זמירה']]}
+]);
+
+/* 10 סיפורים מקוריים לכיתה ה׳, בכל אחד 5 שאלות */
+var STORIES=makeStories([
+ {t:['הַמַּפָּה שֶׁל הַטּוּרְנִיר','המפה של הטורניר'],
+  x:['לִפְנֵי פְּתִיחַת הַטּוּרְנִיר הַשְּׁכוּנָתִי, חִלֵּק הַמְּאַרְגֵּן מַפָּה שֶׁל מִתְחַם הַמִּגְרָשִׁים. הַשַּׂחְקָן שֵׂם לֵב שֶׁהַשַּׁעַר הַדְּרוֹמִי קָרוֹב לְאֵזוֹר הַהִתְחַמְּמוּת, אֲבָל הָרוּחַ נוֹשֶׁבֶת מִמֶּנּוּ יָשָׁר לְפְנֵי הַחֲלוּצִים. "מִי שֶׁיִּבְחַר לִפְתֹּחַ בְּצַד הַזֶּה יִצְטָרֵךְ לְהַתְאִים אֶת עָצְמַת הַמְּסִירוֹת," אָמַר. בַּמַּחֲצִית הַשְּׁנִיָּה הַקְּבוּצָה הִתְחַלְּפָה צַד וְנִצְּלָה אֶת הַתְּנָאִים.',
+     'לפני פתיחת הטורניר השכונתי, חילק המארגן מפה של מתחם המגרשים. השחקן שם לב שהשער הדרומי קרוב לאזור ההתחממות, אבל הרוח נושבת ממנו ישר לפני החלוצים. "מי שיבחר לפתוח בצד הזה יצטרך להתאים את עצמת המסירות," אמר. במחצית השנייה הקבוצה התחלפה צד וניצלה את התנאים.'],
+  qs:[
+   [['מָה הָרַעְיוֹן הַמֶּרְכָּזִי שֶׁל הַקֶּטַע?','מה הרעיון המרכזי של הקטע?'],['הַתְאָמַת הַמִּשְׂחָק לִתְנָאֵי הַמִּגְרָשׁ מְסַיַּעַת לַקְּבוּצָה','התאמת המשחק לתנאי המגרש מסייעת לקבוצה'],['רוּחַ תָּמִיד מוֹנַעַת גּוֹלִים','רוח תמיד מונעת גולים'],['מַפּוֹת מְיֻתָּרוֹת בְּטוּרְנִיר','מפות מיותרות בטורניר']],
+   [['אֵיזוֹ מַסְקָנָה נִתָּן לְהַסִּיק מֵהַקֶּטַע?','איזו מסקנה ניתן להסיק מהקטע?'],['הַקְּבוּצָה בּוֹחֶנֶת פְּרָטִים לִפְנֵי הַפְּתִיחָה','הקבוצה בוחנת פרטים לפני הפתיחה'],['הַקְּבוּצָה לֹא הִתְאַמְּנָה כְּלָל','הקבוצה לא התאמנה כלל'],['הַשּׁוֹפֵט בִּטֵּל אֶת הַמַּחֲצִית','השופט ביטל את המחצית']],
+   [['מָה מַשְׁמָעוּת "לְהַתְאִים אֶת עָצְמַת הַמְּסִירוֹת" בְּהֶקְשֵׁר הַקֶּטַע?','מה משמעות "להתאים את עצמת המסירות" בהקשר הקטע?'],['לְשַׁנּוֹת אֶת הַכֹּחַ שֶׁל הַמְּסִירָה לְפִי הָרוּחַ','לשנות את הכוח של המסירה לפי הרוח'],['לִבְעֹט רַק בְּעִצּוּמִים','לבעוט רק בעצומים'],['לְהַחְלִיף כַּדּוּר','להחליף כדור']],
+   [['אֵיזֶה מִשְׁפָּט מְיַצֵּג עֻבְדָּה וְלֹא דֵּעָה?','איזה משפט מייצג עובדה ולא דעה?'],['הַשַּׁעַר הַדְּרוֹמִי קָרוֹב לְאֵזוֹר הַהִתְחַמְּמוּת','השער הדרומי קרוב לאזור ההתחממות'],['זֶה הַמִּגְרָשׁ הַיָּפֶה בָּעוֹלָם','זה המגרש היפה בעולם'],['הַרוּחַ הֲכִי מְעַצְבֶּנֶת בַּקַּיִץ','הרוח הכי מעצבנת בקיץ']],
+   [['מָתַי נִצְּלָה הַקְּבוּצָה אֶת הַתְּנָאִים הַחֲדָשִׁים?','מתי ניצלה הקבוצה את התנאים החדשים?'],['בַּמַּחֲצִית הַשְּׁנִיָּה','במחצית השנייה'],['בְּחִמּוּם שֶׁלִּפְנֵי הַפְּתִיחָה','בחימום שלפני הפתיחה'],['אַחֲרֵי סִיּוּם הַטּוּרְנִיר','אחרי סיום הטורניר']]
+  ]},
+ {t:['פֶּתֶק בְּחֶדֶר הַהַלְבָּשָׁה','פתק בחדר ההלבשה'],
+  x:['עַל הַלּוּחַ בְּחֶדֶר הַהַלְבָּשָׁה הָיָה כָּתוּב: "הַקְּבוּצָה הַטּוֹבָה הִיא זוֹ שֶׁמַּבְקִיעָה יוֹתֵר, אֲבָל הַקְּבוּצָה הַחֲזָקָה הִיא זוֹ שֶׁמְּגִנָּה יַחַד". נוֹעָה אָמְרָה שֶׁזֶּה מִשְׁפָּט מְעוֹרֵר הַשְׁרָאָה, וְהוֹסִיפָה שֶׁבְּאִימּוּן הַיּוֹם כְּדַאי לְתַרְגֵּל חֲזָרָה מְהִירָה לַהֲגָנָה אַחֲרֵי אִבּוּד כַּדּוּר.',
+     'על הלוח בחדר ההלבשה היה כתוב: "הקבוצה הטובה היא זו שמבקיעה יותר, אבל הקבוצה החזקה היא זו שמגינה יחד". נועה אמרה שזה משפט מעורר השראה, והוסיפה שבאימון היום כדאי לתרגל חזרה מהירה להגנה אחרי איבוד כדור.'],
+  qs:[
+   [['מָה הַהַבְחָנָה שֶׁמּוֹפִיעָה בַּפֶּתֶק?','מה ההבחנה שמופיעה בפתק?'],['בֵּין הַבְקָעָה לְבֵין עֲבוֹדָה קְבוּצָתִית בַּהֲגָנָה','בין הבקעה לבין עבודה קבוצתית בהגנה'],['בֵּין מַגָּפַיִם לְנַעֲלַיִם','בין מגפיים לנעליים'],['בֵּין שׁוֹפֵט לְקָהָל','בין שופט לקהל']],
+   [['אֵיזֶה מִשְׁפָּט הוּא דֵּעָה?','איזה משפט הוא דעה?'],['זֶה מִשְׁפָּט מְעוֹרֵר הַשְׁרָאָה','זה משפט מעורר השראה'],['עַל הַלּוּחַ הָיָה כָּתוּב מִשְׁפָּט','על הלוח היה כתוב משפט'],['נוֹעָה דִּבְּרָה בַּחֶדֶר','נועה דיברה בחדר']],
+   [['מָה לְהָסִיק מֵהַצָּעָתָהּ שֶׁל נוֹעָה?','מה להסיק מהצעתה של נועה?'],['הִיא רוֹאָה בַּהֲגָנָה מְשִׂימָה מְשֻׁתֶּפֶת','היא רואה בהגנה משימה משותפת'],['הִיא מְוַתֶּרֶת עַל הַהַתְקָפָה','היא מוותרת על ההתקפה'],['הִיא לֹא מְבִינָה אֶת הַפֶּתֶק','היא לא מבינה את הפתק']],
+   [['מָה מַשְׁמָעוּת "חֲזָרָה מְהִירָה לַהֲגָנָה"?','מה משמעות "חזרה מהירה להגנה"?'],['רִיצָה מְהִירָה לִשְׁמֹר עַל הַשַּׁעַר','ריצה מהירה לשמור על השער'],['הֲלִיכָה לַסַּפְסָל','הליכה לספסל'],['עֲצִירַת הַמִּשְׂחָק','עצירת המשחק']],
+   [['מָה הָרַעְיוֹן הַמֶּרְכָּזִי שֶׁל הַקֶּטַע?','מה הרעיון המרכזי של הקטע?'],['חֲשִׁיבוּת הַלְּכִידוּת הַקְּבוּצָתִית בַּהֲגָנָה','חשיבות הלכידות הקבוצתית בהגנה'],['אִסּוּר לְהַבְקִיעַ שְׁעָרִים','איסור להבקיע שערים'],['כְּתִיבָה בְּטוֹשׁ מָחִיק','כתיבה בטוש מחיק']]
+  ]},
+ {t:['מַצְלֵמַת הַנֹּעַר','מצלמת הנוער'],
+  x:['בְּמִשְׂחַק הַגְּמָר צִלְּמָה יָעֵל אֶת הַסַּפְסָל בִּרְגָעִים שֶׁל מֶתַח. הִיא שָׂמָה לֵב שֶׁהַשַּׂחְקָנִים הַמַּחְלִיפִים מְעוֹדְדִים בְּקוֹל רָם וּמְכִינִים מַגָּבוֹת וּמַיִם. "לְדַעְתִּי, הַסַּפְסָל הַזֶּה הוּא הַלֵּב שֶׁל הַקְּבוּצָה," אָמְרָה. בַּתְּמוּנוֹת רוֹאִים שֶׁהַמְּאַמֵּן גַּם מַרְאֶה לָהֶם תַּרְשִׁים קָצָר.',
+     'במשחק הגמר צילמה יעל את הספסל ברגעים של מתח. היא שמה לב שהשחקנים המחליפים מעודדים בקול רם ומכינים מגבות ומים. "לדעתי, הספסל הזה הוא הלב של הקבוצה," אמרה. בתמונות רואים שהמאמן גם מראה להם תרשים קצר.'],
+  qs:[
+   [['מָה הָרַעְיוֹן הַמֶּרְכָּזִי שֶׁל הַקֶּטַע?','מה הרעיון המרכזי של הקטע?'],['גַּם הַמַּחְלִיפִים מְמַלְאִים תַּפְקִיד חָשׁוּב בַּקְּבוּצָה','גם המחליפים ממלאים תפקיד חשוב בקבוצה'],['צִלּוּם אָסוּר בְּמִשְׂחֲקֵי גְּמָר','צילום אסור במשחקי גמר'],['הַמַּחְלִיפִים אֵינָם מְעוֹרָבִים','המחליפים אינם מעורבים']],
+   [['אֵיזוֹ עֻבְדָּה מוֹפִיעָה בַּקֶּטַע?','איזו עובדה מופיעה בקטע?'],['הַמְּאַמֵּן מַרְאֶה לַמַּחְלִיפִים תַּרְשִׁים קָצָר','המאמן מראה למחליפים תרשים קצר'],['הַמִּשְׂחָק נִדְחָה לַשָּׁנָה הַבָּאָה','המשחק נדחה לשנה הבאה'],['יָעֵל הָיְתָה שׁוֹעֶרֶת','יעל הייתה שוערת']],
+   [['אֵיזֶה מִשְׁפָּט מַבִּיעַ דֵּעָה?','איזה משפט מביע דעה?'],['הַסַּפְסָל הַזֶּה הוּא הַלֵּב שֶׁל הַקְּבוּצָה','הספסל הזה הוא הלב של הקבוצה'],['יָעֵל צִלְּמָה אֶת הַסַּפְסָל','יעל צילמה את הספסל'],['הָיוּ מַגָּבוֹת וּמַיִם','היו מגבות ומים']],
+   [['מָה נִתָּן לְהָסִיק עַל הַתַּרְשִׁים שֶׁל הַמְּאַמֵּן?','מה ניתן להסיק על התרשים של המאמן?'],['הוּא עוֹזֵר לַשַּׂחְקָנִים לְהָבִין מַהֲלָכִים','הוא עוזר לשחקנים להבין מהלכים'],['הוּא מַצְחִיק אֶת הַקָּהָל','הוא מצחיק את הקהל'],['הוּא מַחְלִיף אֶת הַשּׁוֹפֵט','הוא מחליף את השופט']],
+   [['מָה מַשְׁמָעוּת "בִּרְגָעִים שֶׁל מֶתַח"?','מה משמעות "ברגעים של מתח"?'],['כְּשֶׁהַתּוֹצָאָה צְמוּדָה וְהַקָּהָל דָּרוּךְ','כשהתוצאה צמודה והקהל דרוך'],['כְּשֶׁהַמִּגְרָשׁ רֵיק','כשהמגרש ריק'],['בַּהַפְסָקָה הָאֲרֻכָּה','בהפסקה הארוכה']]
+  ]},
+ {t:['הַחֲצִי שֶׁלֹּא הִסְתַּיֵּם','החצי שלא הסתיים'],
+  x:['בְּדַקּוֹת הַסִּיּוּם שֶׁל הַמִּשְׂחָק, הַקְּבוּצָה הַמּוֹבִילָה הֶאֱטָה אֶת הַקֶּצֶב וְשָׁמְרָה עַל הַכַּדּוּר. הַיְּרִיבָה לֹא הִתְיָאֲשָׁה, אֶלָּא לָחֲצָה עַל הַמּוֹסְרִים וְחָטְפָה כַּדּוּר מַכְרִיעַ. בַּסִּכּוּם, הַמַּחֲצִית הוֹכִיחָה שֶׁמִּשְׂחָק אֵינוֹ נִגְמָר עַד שְׁרִיקַת הַסִּיּוּם.',
+     'בדקות הסיום של המשחק, הקבוצה המובילה האטה את הקצב ושמרה על הכדור. היריבה לא התייאשה, אלא לחצה על המוסרים וחטפה כדור מכריע. בסיכום, המחצית הוכיחה שמשחק אינו נגמר עד שריקת הסיום.'],
+  qs:[
+   [['מָה הָרַעְיוֹן הַמֶּרְכָּזִי שֶׁל הַקֶּטַע?','מה הרעיון המרכזי של הקטע?'],['הַתְמָדָה עַד הַשְּׁרִיקָה הָאַחֲרוֹנָה יְכוֹלָה לְשַׁנּוֹת תּוֹצָאָה','התמדה עד השריקה האחרונה יכולה לשנות תוצאה'],['אֵין לִשְׁמֹר עַל הַכַּדּוּר בַּסּוֹף','אין לשמור על הכדור בסוף'],['הַמִּשְׂחָק מִסְתַּיֵּם בַּדַּקָּה הַשְּׁלוֹשִׁים','המשחק מסתיים בדקה השלושים']],
+   [['מָה עָשְׂתָה הַיְּרִיבָה בְּדַקּוֹת הַסִּיּוּם?','מה עשתה היריבה בדקות הסיום?'],['לָחֲצָה עַל הַמּוֹסְרִים וְחָטְפָה כַּדּוּר','לחצה על המוסרים וחטפה כדור'],['עָזְבָה אֶת הַמִּגְרָשׁ','עזבה את המגרש'],['בִּקְשָׁה הַפְסָקָה','ביקשה הפסקה']],
+   [['מַהִי מַסְקָנָה סְבִירָה מֵהַקֶּטַע?','מהי מסקנה סבירה מהקטע?'],['יִתָּכֵן שֶׁהַקְּבוּצָה הַמּוֹבִילָה הֻפְתְּעָה מֵהַלַּחַץ','ייתכן שהקבוצה המובילה הופתעה מהלחץ'],['הַיְּרִיבָה לֹא הִשְׁתַּתְּפָה בַּמִּשְׂחָק','היריבה לא השתתפה במשחק'],['הַכַּדּוּר הָיָה מְפֻנְצָ׳ר','הכדור היה מפונצ׳ר']],
+   [['מָה פֵּרוּשׁ "כַּדּוּר מַכְרִיעַ" בַּהֶקְשֵׁר הַזֶּה?','מה פירוש "כדור מכריע" בהקשר הזה?'],['כַּדּוּר שֶׁהַחֲטִיפָה שֶׁלּוֹ מַשְׁפִּיעָה עַל הַהֶמְשֵׁךְ','כדור שהחטיפה שלו משפיעה על ההמשך'],['כַּדּוּר מִבַּרְזֶל','כדור מברזל'],['כַּדּוּר חוּץ','כדור חוץ']],
+   [['הַאִם מִשְׁפָּט הַסִּיּוּם הוּא עֻבְדָּה מַדָּעִית אוֹ קְבִיעָה עֶרְכִּית?','האם משפט הסיום הוא עובדה מדעית או קביעה ערכית?'],['קְבִיעָה עֶרְכִּית / לֶקַח מִשְׂחָק','קביעה ערכית / לקח משחק'],['נוּסְחָה מָתֵמָטִית','נוסחה מתמטית'],['תַּחֲזִית מֶזֶג אֲוִיר','תחזית מזג אוויר']]
+  ]},
+ {t:['סוֹד הַדֶּגֶל הַקָּטָן','סוד הדגל הקטן'],
+  x:['בְּכָל פִּנָּה שֶׁל הַמִּגְרָשׁ נִצָּב דֶּגֶל קָטָן. הַרְבֵּה צוֹפִים חוֹשְׁבִים שֶׁהוּא רַק קִישׁוּט, אֲבָל הוּא מְסַמֵּן אֶת גְּבוּל הַמִּגְרָשׁ וְעוֹזֵר לַקַּוָּנִים לִקְבֹּעַ אִם הַכַּדּוּר יָצָא בְּקֶרֶן. הַבְנַת תַּפְקִידוֹ מַרְאָה שֶׁגַּם פְּרָטִים קְטַנִּים מְשָׁרְתִים סֵדֶר.',
+     'בכל פינה של המגרש ניצב דגל קטן. הרבה צופים חושבים שהוא רק קישוט, אבל הוא מסמן את גבול המגרש ועוזר לקוונים לקבוע אם הכדור יצא בקרן. הבנת תפקידו מראה שגם פרטים קטנים משרתים סדר.'],
+  qs:[
+   [['מָה הַפֶּרֶט הַמְּפַתֵּעַ בַּקֶּטַע?','מה הפרט המפתיע בקטע?'],['לַדֶּגֶל יֵשׁ תַּפְקִיד חֻקָּתִי וְלֹא רַק קִישׁוּטִי','לדגל יש תפקיד חוקתי ולא רק קישוטי'],['הַדֶּגֶל עָשׂוּי מִזָּהָב','הדגל עשוי מזהב'],['אֵין דְּגָלִים בַּמִּגְרָשׁ','אין דגלים במגרש']],
+   [['מָה הָרַעְיוֹן הַמֶּרְכָּזִי?','מה הרעיון המרכזי?'],['פְּרָטִים קְטַנִּים תּוֹרְמִים לְסֵדֶר וּלְהַכְרָעוֹת','פרטים קטנים תורמים לסדר ולהכרעות'],['הַקַּוָּנִים אֵינָם צְרִיכִים סִימָנִים','הקוונים אינם צריכים סימנים'],['הַמִּגְרָשׁ עָגֹל','המגרש עגול']],
+   [['אֵיזוֹ עֻבְדָּה מְצֻיֶּנֶת בַּקֶּטַע?','איזו עובדה מצוינת בקטע?'],['הַדֶּגֶל מְסַמֵּן אֶת גְּבוּל הַמִּגְרָשׁ','הדגל מסמן את גבול המגרש'],['הַדֶּגֶל מְדַבֵּר','הדגל מדבר'],['הַדֶּגֶל כָּבֵד מִפִּיל','הדגל כבד מפיל']],
+   [['מָה פֵּרוּשׁ "קִישׁוּט" בַּקֶּטַע?','מה פירוש "קישוט" בקטע?'],['פְּרִיט נוֹי שֶׁאֵינוֹ הֶכְרֵחִי לַתִּפְקוּד','פריט נוי שאינו הכרחי לתפקוד'],['כְּלִי נְגִינָה','כלי נגינה'],['כַּרְטִיס כְּנִיסָה','כרטיס כניסה']],
+   [['מָה נִתָּן לְהָסִיק עַל צוֹפִים שֶׁלֹּא מַכִּירִים אֶת הַחֻקָּה?','מה ניתן להסיק על צופים שלא מכירים את החוקה?'],['יְכוֹלִים לְפָרֵשׁ מַהֲלָכִים בְּאֹפֶן שָׁגוֹי','יכולים לפרש מהלכים באופן שגוי'],['תָּמִיד צוֹדְקִים בַּעֲרָכָה','תמיד צודקים בהערכה'],['אֵינָם יְכוֹלִים לְעוֹדֵד','אינם יכולים לעודד']]
+  ]},
+ {t:['יוֹמָן הָאִמּוּנִים','יומן האימונים'],
+  x:['בְּיוֹמָן הָאִמּוּנִים נִרְשַׁם אַחֲרֵי כָּל אִמּוּן דָּבָר אֶחָד שֶׁהִצְלִיחַ וְדָּבָר אֶחָד לְשִׁפּוּר. בַּחֹדֶשׁ הָרִאשׁוֹן הָיְתָה תְּלוּנָה שֶׁהַכְּתִיבָה מְעַיֶּפֶת, אֲבָל לְאַחַר זְמַן הִתְבַּיֵּן שֶׁהַתְּעוּד עוֹזֵר לְזַהוֹת דְּפוּסִים – כְּמוֹ עֲיֵפוּת בְּסוֹף שָׁבוּעַ חַם.',
+     'ביומן האימונים נרשם אחרי כל אימון דבר אחד שהצליח ודבר אחד לשיפור. בחודש הראשון הייתה תלונה שהכתיבה מעייפת, אבל לאחר זמן התביין שהתיעוד עוזר לזהות דפוסים – כמו עייפות בסוף שבוע חם.'],
+  qs:[
+   [['מָה הָרַעְיוֹן הַמֶּרְכָּזִי?','מה הרעיון המרכזי?'],['תִּעוּד עִקְבִי מְסַיֵּעַ לִלְמֹד מִנִּסָּיוֹן','תיעוד עקבי מסייע ללמוד מניסיון'],['כְּתִיבָה אֲסוּרָה לִסְפּוֹרְטָאִים','כתיבה אסורה לספורטאים'],['חֹם תָּמִיד מְבַטֵּל אִמּוּנִים','חום תמיד מבטל אימונים']],
+   [['אֵיזוֹ מַסְקָנָה עוֹלָה מֵהַקֶּטַע?','איזו מסקנה עולה מהקטע?'],['הַהֶרְגֵּל הִשְׁתַּלֵּם עִם הַזְּמַן','ההרגל השתלם עם הזמן'],['הַיּוֹמָן נִסְגַּר לְתָמִיד','היומן נסגר לתמיד'],['הַיּוֹמָן הָיָה רֵיק','היומן היה ריק']],
+   [['מָה מַשְׁמָעוּת "דְּפוּסִים" בַּקֶּטַע?','מה משמעות "דפוסים" בקטע?'],['תּוֹפָעוֹת חוֹזְרוֹת שֶׁנִּתָּן לְזַהוֹת','תופעות חוזרות שניתן לזהות'],['צִבְעֵי חֻלְצָה','צבעי חולצה'],['שְׁעָרִים חֻקִּיִּים','שערים חוקיים']],
+   [['אֵיזֶה מִשְׁפָּט מְיַצֵּג עֻבְדָּה?','איזה משפט מייצג עובדה?'],['בַּיּוֹמָן נִרְשַׁם דָּבָר אֶחָד שֶׁהִצְלִיחַ','ביומן נרשם דבר אחד שהצליח'],['הַכְּתִיבָה הֲכִי מְשַׁעֲמֶמֶת','הכתיבה הכי משעממת'],['אֵין טוֹב מִמֶּנּוּ','אין טוב ממנו']],
+   [['מָה הָיָה הַשִּׁנּוּי בַּיַּחַס?','מה היה השינוי ביחס?'],['מֵעֲיֵפוּת וְהִסּוּס לְהַעֲרָכַת הַתְּעוּד','מעייפות והסוס להערכת התיעוד'],['מֵאַהֲבָה לְשִׂנְאָה','מאהבה לשנאה'],['לֹא הָיָה שִׁנּוּי','לא היה שינוי']]
+  ]},
+ {t:['הַקּוֹל שֶׁבַּיָּצִיעַ','הקול שביציע'],
+  x:['שִׁירָה קְבוּצָתִית בְּאִצְטַדְיוֹן מַגְבִּירָה אֶת הַתְּחוּשָׁה שֶׁאֵינְךָ לְבַד, אֲבָל בְּרֶגַע שֶׁהַקְּבוּצָה זְקוּקָה לְרִכּוּז, הַקָּהָל הֶחָכָם יוֹדֵעַ גַּם לְהַקְשִׁיב. אָזְנֵי הַשַּׂחְקָנִים קוֹלְטוֹת אֶת הוֹרָאוֹת הַמְּאַמֵּן בְּבֵרוּר רַב יוֹתֵר.',
+     'שירה קבוצתית באצטדיון מגבירה את התחושה שאינך לבד, אבל ברגע שהקבוצה זקוקה לריכוז, הקהל החכם יודע גם להקשיב. אוזני השחקנים קולטות את הוראות המאמן בבירור רב יותר.'],
+  qs:[
+   [['מָה הַמַּסְקָנָה הַמֶּרְכָּזִית?','מה המסקנה המרכזית?'],['עִידּוּד אֶפֶקְטִיבִי מַתְאִים אֶת עָצְמָתוֹ לְמַצָּב הַמִּשְׂחָק','עידוד אפקטיבי מתאים את עצמתו למצב המשחק'],['אָסוּר לָשִׁיר בְּאִצְטַדְיוֹן','אסור לשיר באצטדיון'],['הַמְּאַמֵּן אֵינוֹ מְדַבֵּר','המאמן אינו מדבר']],
+   [['לָמָּה חָשׁוּב לְהַקְשִׁיב בְּרֶגַע שֶׁל רִכּוּז?','למה חשוב להקשיב ברגע של ריכוז?'],['כְּדֵי שֶׁהַשַּׂחְקָנִים יִשְׁמְעוּ הוֹרָאוֹת בְּבֵרוּר','כדי שהשחקנים ישמעו הוראות בבירור'],['כְּדֵי לְהַרְדִּים אֶת הַשּׁוֹפֵט','כדי להרדים את השופט'],['כְּדֵי לְסַיֵּם אֶת הָעוֹנָה','כדי לסיים את העונה']],
+   [['מָה מַשְׁמָעוּת "בְּבֵרוּר"?','מה משמעות "בבירור"?'],['בְּאֹפֶן בָּרוּר וְלֹא מְטֻשְׁטָשׁ','באופן ברור ולא מטושטש'],['בִּלְחִישָׁה סוֹדִית','בלחישה סודית'],['בְּאִנְגְּלִית','באנגלית']],
+   [['אֵיזֶה מִשְׁפָּט הוּא עֻבְדָּה פִּיזִית?','איזה משפט הוא עובדה פיזית?'],['רַעַשׁ חָזָק מַקְשֶׁה לִשְׁמֹעַ הוֹרָאוֹת','רעש חזק מקשה לשמוע הוראות'],['שִׁירָה הִיא הַדָּבָר הֲכִי טוֹב בָּעוֹלָם','שירה היא הדבר הכי טוב בעולם'],['הַשַּׁעַר גָּבוֹהַּ מִכָּל בִּנְיָן','השער גבוה מכל בניין']],
+   [['מָה הָרַעְיוֹן הַמְּשַׁלֵּב בַּקֶּטַע?','מה הרעיון המשלב בקטע?'],['שִׁלּוּב בֵּין הִתְלַהֲבוּת לְהַקְשָׁבָה','שילוב בין התלהבות להקשבה'],['הַחְלָפַת כַּדּוּר','החלפת כדור'],['בִּטּוּל כַּרְטִיסִים','ביטול כרטיסים']]
+  ]},
+ {t:['הַמִּגְרָשׁ הַמְּשֻׁתָּף','המגרש המשותף'],
+  x:['בַּשְּׁכוּנָה הֻקַּם מִגְרָשׁ שֶׁבּוֹ יְלָדִים מִכִּתּוֹת שׁוֹנוֹת קוֹבְעִים שְׁעוֹת מִשְׂחָק בְּתוֹרָנוּת. בַּהַתְחָלָה הָיוּ וִכּוּחִים עַל מִי יִבְחַר רִאשׁוֹן, אֲבָל לְאַחַר שֶׁקָּבְעוּ כְּלָלִים קְבוּעִים, הַמְּתִיחוּת יָרְדָה וְנִשְׁמַר סֵדֶר.',
+     'בשכונה הוקם מגרש שבו ילדים מכיתות שונות קובעים שעות משחק בתורנות. בהתחלה היו ויכוחים על מי יבחר ראשון, אבל לאחר שקבעו כללים קבועים, המתיחות ירדה ונשמר סדר.'],
+  qs:[
+   [['מָה הַפִּתָּרוֹן שֶׁהֵבִיא לְסֵדֶר?','מה הפתרון שהביא לסדר?'],['קְבִיעַת כְּלָלִים קְבוּעִים וְתוֹרָנוּת','קביעת כללים קבועים ותורנות'],['סְגִירַת הַמִּגְרָשׁ','סגירת המגרש'],['בִּטּוּל הַקְּבוּצוֹת','ביטול הקבוצות']],
+   [['מָה נִתָּן לְהָסִיק עַל הַוִּכּוּחִים בַּהַתְחָלָה?','מה ניתן להסיק על הוויכוחים בהתחלה?'],['הֵם נָבעוּ מֵחֹסֶר תֵּאוּם מֻקְדָּם','הם נבעו מחוסר תיאום מוקדם'],['הַיְּלָדִים לֹא אָהֲבוּ סְפּוֹרְט','הילדים לא אהבו ספורט'],['הַכַּדּוּר הָיָה נֶעֱלָם','הכדור היה נעלם']],
+   [['מָה פֵּרוּשׁ "תּוֹרָנוּת"?','מה פירוש "תורנות"?'],['חֲלוּקַת זְמַן אוֹ תַּפְקִיד לְפִי תּוֹר','חלוקת זמן או תפקיד לפי תור'],['מְרוֹץ שְׁלִיחִים','מרוץ שליחים'],['בְּדִיקַת כַּרְטִיסִים','בדיקת כרטיסים']],
+   [['אֵיזֶה מִשְׁפָּט מְיַצֵּג דֵּעָה וְלֹא עֻבְדָּה?','איזה משפט מייצג דעה ולא עובדה?'],['תּוֹרָנוּת הִיא הַדֶּרֶךְ הַיָּפָה בְּיוֹתֵר','תורנות היא הדבר היפה ביותר'],['בַּשְּׁכוּנָה הֻקַּם מִגְרָשׁ','בשכונה הוקם מגרש'],['הָיוּ וִכּוּחִים בַּהַתְחָלָה','היו ויכוחים בהתחלה']],
+   [['מָה הָרַעְיוֹן הַמֶּרְכָּזִי?','מה הרעיון המרכזי?'],['כְּלָלִים מֻסְכָּמִים מְאַפְשְׁרִים שִׁמּוּשׁ הוֹגֵן','כללים מוסכמים מאפשרים שימוש הוגן'],['רַק קְבוּצָה אַחַת רַשָּׁאִית לְשַׂחֵק','רק קבוצה אחת רשאית לשחק'],['אֵין צֹרֶךְ בְּהַסְכָּמוֹת','אין צורך בהסכמות']]
+  ]},
+ {t:['הַטָּעוּת הַמְּלַמֶּדֶת','הטעות המלמדת'],
+  x:['בְּמַהֲלַךְ מְסִירָה רוֹחַבִּית, הַכַּדּוּר נִמְסַר לַמָּקוֹם הַשָּׁגוֹי וְהַיְּרִיבָה יָצְאָה לְהַתְקָפַת נֶגֶד. בְּמָקוֹם לְהַאֲשִׁים אֶת הַדֶּשֶׁא, נִבְדְּקָה זָוִית הַמַּבָּט וְנִלְמַד לִבְדֹּק תְּנוּעָה מִקְדָּמִית.',
+     'במהלך מסירה רוחבית, הכדור נמסר למקום השגוי והיריבה יצאה להתקפת נגד. במקום להאשים את הדשא, נבדקה זווית המבט ונלמד לבדוק תנועה מקדמית.'],
+  qs:[
+   [['מָה הַמַּסְקָנָה הַמֶּרְכָּזִית?','מה המסקנה המרכזית?'],['בְּדִיקָה עַצְמִית אַחֲרֵי טָעוּת מְקַדֶּמֶת לְמִידָה','בדיקה עצמית אחרי טעות מקדמת למידה'],['אֵין לְמַסּוֹר לְעוֹלָם','אין למסור לעולם'],['הַדֶּשֶׁא תָּמִיד אָשֵׁם','הדשא תמיד אשם']],
+   [['מָה נַעֲשָׂה בִּמְקוֹם לְהַאֲשִׁים?','מה נעשה במקום להאשים?'],['נִבְדְּקָה זָוִית הַמַּבָּט וְנִלְמַד הַלֶּקַח','נבדקה זווית המבט ונלמד הלקח'],['עָזְבוּ אֶת הַמִּגְרָשׁ','עזבו את המגרש'],['בִּקְּשׁוּ לְשַׁנּוֹת אֶת הַחֻקִּים','ביקשו לשנות את החוקים']],
+   [['מָה פֵּרוּשׁ "הַתְקָפַת נֶגֶד"?','מה פירוש "התקפת נגד"?'],['מַעֲבָר מָהִיר לְהַתְקָפָה אַחֲרֵי חֲטִיפַת כַּדּוּר','מעבר מהיר להתקפה אחרי חטיפת כדור'],['הַפְסָקַת מַיִם','הפסקת מים'],['בְּעִיטַת פְּתִיחָה','בעיטת פתיחה']],
+   [['אֵיזֶה מִשְׁפָּט מְיַצֵּג עֻבְדָּה?','איזה משפט מייצג עובדה?'],['הַיְּרִיבָה יָצְאָה לְהַתְקָפַת נֶגֶד','היריבה יצאה להתקפת נגד'],['טָעוּת הִיא הַדָּבָר הַכּוֹאֵב בְּיוֹתֵר','טעות היא הדבר הכואב ביותר'],['מְסִירָה רֹחַבִּית תָּמִיד נִכְשֶׁלֶת','מסירה רוחבית תמיד נכשלת']],
+   [['מָה יִלְמַד שַׂחְקָן מֵהַמִּקְרֶה?','מה ילמד שחקן מהמקרה?'],['לְהַעֲרִיךְ מִקּוּם חֲבֵרִים לִפְנֵי מְסִירָה','להעריך מיקום חברים לפני מסירה'],['לִרְדֹּף אַחֲרֵי הַכַּדּוּר לְבַד','לרדוף אחרי הכדור לבד'],['לְהִתְעַלֵּם מֵהַהֲגָנָה','להתעלם מההגנה']]
+  ]},
+ {t:['מִבְחַן הַסַּבְלָנוּת','מבחן הסבלנות'],
+  x:['בְּטַמְפֶּרָטוּרָה חַמָּה, הַמְּאַמֵּן קִצֵּר אֶת הַמַּקְטָעִים וְהוֹסִיף הַפְסָקוֹת שְׁתִיָּה. חֵלֶק מֵהַשַּׂחְקָנִים רָצוּ לְהַמְשִׁיךְ בְּכֹחַ, אֲבָל הַמְּאַמֵּן הִסְבִּיר שֶׁהִתְאוֹשְׁשׁוּת נְכוֹנָה מוֹנַעַת פְּצִיעוֹת וְשׁוֹמֶרֶת עַל רִכּוּז.',
+     'בטמפרטורה חמה, המאמן קיצר את המקטעים והוסיף הפסקות שתייה. חלק מהשחקנים רצו להמשיך בכוח, אבל המאמן הסביר שהתאוששות נכונה מונעת פציעות ושומרת על ריכוז.'],
+  qs:[
+   [['מָה הָרַעְיוֹן הַמֶּרְכָּזִי?','מה הרעיון המרכזי?'],['הִתְאוֹשְׁשׁוּת מְבֻקֶּרֶת חֲשׁוּבָה לִבְרִיאוּת וּלְתִפְקוּד','התאוששות מבוקרת חשובה לבריאות ולתפקוד'],['אֵין לִשְׁתּוֹת מַיִם בְּאִמּוּן','אין לשתות מים באימון'],['חֹם אֵינוֹ מַשְׁפִּיעַ עַל הַגּוּף','חום אינו משפיע על הגוף']],
+   [['לָמָּה קִצֵּר הַמְּאַמֵּן אֶת הַמַּקְטָעִים?','למה קיצר המאמן את המקטעים?'],['בִּגְלַל הַחֹם וְלִמְנִיעַת עֹמֶס יֶתֶר','בגלל החום ולמניעת עומס יתר'],['כְּדֵי לְקַצֵּר אֶת הָעוֹנָה','כדי לקצר את העונה'],['כְּדֵי לְהַחְלִיף אֶת הַכַּדּוּר','כדי להחליף את הכדור']],
+   [['מָה פֵּרוּשׁ "הִתְאוֹשְׁשׁוּת"?','מה פירוש "התאוששות"?'],['חֲזָרָה לְכֹחַ וּלְאִזּוּן אַחֲרֵי מַאֲמָץ','חזרה לכוח ולאיזון אחרי מאמץ'],['הַתְחָלַת מִשְׂחָק חָדָשׁ','התחלת משחק חדש'],['הַחְלָפַת מְאַמֵּן','החלפת מאמן']],
+   [['אֵיזוֹ מַסְקָנָה נִתָּן לְהָסִיק?','איזו מסקנה ניתן להסיק?'],['מְחֻיָּבוּת לֹא תָּמִיד שָׁוָה לְהִתְעַקְּשׁוּת מַזִּיקָה','מחויבות לא תמיד שווה להתעקשות מזיקה'],['הַשַּׂחְקָנִים הִתְפַּטְּרוּ','השחקנים התפטרו'],['הַמִּגְרָשׁ הָיָה מְכֻסֶּה שֶׁלֶג','המגרש היה מכוסה שלג']],
+   [['אֵיזֶה מִשְׁפָּט הוּא עֻבְדָּה?','איזה משפט הוא עובדה?'],['הַמְּאַמֵּן הוֹסִיף הַפְסָקוֹת שְׁתִיָּה','המאמן הוסיף הפסקות שתייה'],['הַחֹם הַזֶּה הוּא הַגָּרוּעַ בַּהִיסְטוֹרְיָה','החום הזה הוא הגרוע בהיסטוריה'],['אִמּוּן בְּשֶׁמֶשׁ תָּמִיד מַצְלִיחַ יוֹתֵר','אימון בשמש תמיד מצליח יותר']]
+  ]},
+ {t:['מַה שֶּׁנִּשְׁאָר בַּסֵּפֶר','מה שנשאר בספר'],
+  x:['בְּסִפְרִיַּת הַמּוֹעֲדוֹן נִמְצָאוּ תַּצְלוּמִים יְשָׁנִים מִשְּׁנוֹת הַשִּׁבְעִים. יְלָדִים שֶׁהִבִּיטוּ בָּהֶם הִבְחִינוּ שֶׁהַנַּעֲלַיִם הָיוּ כְּבֵדוֹת וְהַמִּגְרָשִׁים פָּחוֹת מְטֻפָּחִים, אֲבָל הַחִיּוּכִים בַּתְּמוּנוֹת הָיוּ דּוֹמִים לְאֵלּוּ שֶׁל הַיּוֹם.',
+     'בספריית המועדון נמצאו תצלומים ישנים משנות השבעים. ילדים שהביטו בהם הבחינו שהנעליים היו כבדות והמגרשים פחות מטופחים, אבל החיוכים בתמונות היו דומים לאלו של היום.'],
+  qs:[
+   [['מָה הָרַעְיוֹן הַמֶּרְכָּזִי?','מה הרעיון המרכזי?'],['הַצִּיּוּד וְהַתְּשַׁתִּית הִשְׁתַּנּוּ, אֲבָל הַחֲוָיָה הָאֱנוֹשִׁית נִשְׁאֲרָה','הציוד והתשתית השתנו, אבל החוויה האנושית נשארה'],['בֶּעָבָר לֹא שִׂחֲקוּ כַּדּוּרֶגֶל','בעבר לא שיחקו כדורגל'],['הַתְּמוּנוֹת הָיוּ בְּצֶבַע זָהָב','התמונות היו בצבע זהב']],
+   [['אֵיזוֹ עֻבְדָּה מוֹפִיעָה בַּקֶּטַע?','איזו עובדה מופיעה בקטע?'],['בַּסִּפְרִיָּה נִמְצְאוּ תַּצְלוּמִים מִשְּׁנוֹת הַשִּׁבְעִים','בספרייה נמצאו תצלומים משנות השבעים'],['הַשַּׂחְקָנִים הָיוּ רוֹבּוֹטִים','השחקנים היו רובוטים'],['הַמִּגְרָשׁ הָיָה בַּיָּם','המגרש היה בים']],
+   [['מָה נִתָּן לְהָסִיק עַל הַהִתְפַּתְּחוּת הַטֶּכְנוֹלוֹגִית?','מה ניתן להסיק על ההתפתחות הטכנולוגית?'],['הִיא שִׁפְּרָה אֶת הַנַּעֲלַיִם וְאֶת תַּחְזוּקַת הַמִּגְרָשִׁים','היא שיפרה את הנעליים ואת תחזוקת המגרשים'],['הִיא בִּטְּלָה אֶת הַקְּבוּצוֹת','היא ביטלה את הקבוצות'],['הִיא הֶחְלִישָׁה אֶת הַשּׁוֹעֲרִים','היא החלישה את השוערים']],
+   [['מָה פֵּרוּשׁ "מְטֻפָּחִים"?','מה פירוש "מטופחים"?'],['מְטֻפָּלִים וּמְסֻדָּרִים בְּהַקְפָּדָה','מטופלים ומסודרים בהקפדה'],['מְכֻסִּים בְּחֵמָר','מכוסים בחימר'],['מְחֻלָּקִים לִשְׁנַיִם','מחולקים לשניים']],
+   [['אֵיזֶה חֵלֶק בַּקֶּטַע מְבַטֵּא הַשְׁוָאָה?','איזה חלק בקטע מבטא השוואה?'],['הַחִיּוּכִים בַּתְּמוּנוֹת הָיוּ דּוֹמִים לְאֵלּוּ שֶׁל הַיּוֹם','החיוכים בתמונות היו דומים לאלו של היום'],['בַּסִּפְרִיָּה הָיְתָה דֶּלֶת','בספרייה הייתה דלת'],['הַמְּאַמֵּן קָרָא עִתּוֹן','המאמן קרא עיתון']]
+  ]}
+]);
+
+/* 40 שאלות לחידון כיתה ה׳ */
+var QUIZ=makeQuiz([
+ {q:['מָה הַהֶבְדֵּל הָעִקָּרִי בֵּין עֻבְדָּה לְדֵעָה?','מה ההבדל העיקרי בין עובדה לדעה?'],a:['עֻבְדָּה נִתָּנֶת לְאִמּוּת, וְדֵעָה מַבִּיעָה עֶמְדָּה','עובדה ניתנת לאימות, ודעה מביעה עמדה'],w:[['דֵּעָה הִיא תָּמִיד חֹק','דעה היא תמיד חוק'],['עֻבְדָּה הִיא רַק שֶׁקֶר','עובדה היא רק שקר']],f:['בִּקּוֹרֶת טוֹבָה מְזַהָה אֵיזוֹ טַעֲנָה נִשְׁעֶנֶת עַל רְאָיוֹת.','ביקורת טובה מזהה איזו טענה נשענת על ראיות.']},
+ {q:['מָה פֵּרוּשׁ "הַסָּקַת מַסְקָנוֹת"?','מה פירוש "הסקת מסקנות"?'],a:['הַגָּעָה לִקְבִיעָה חֲדָשָׁה מִתּוֹךְ רְמָזִים וּנְתוּנִים','הגעה לקביעה חדשה מתוך רמזים ונתונים'],w:[['הַעֲתָקַת מִלִּים בְּלִי הֲבָנָה','העתקת מילים בלי הבנה'],['מְחִיקַת כָּל הַפִּסְקָה','מחיקת כל הפסקה']],f:['הַמַּסְקָנָה אֵינָהּ כְּתוּבָה מִלָּה בְּמִלָּה, אֲבָל הִיא מְבֻסֶּסֶת עַל הַטֶּקְסְט.','המסקנה אינה כתובה מילה במילה, אבל היא מבוססת על הטקסט.']},
+ {q:['מַהוּ "רַעְיוֹן מֶרְכָּזִי" בְּטֶקְסְט?','מהו "רעיון מרכזי" בטקסט?'],a:['הַמַּסָּר הַכּוֹלֵל שֶׁסְּבִיבוֹ בְּנוּי הַקֶּטַע','המסר הכולל שסביבו בנוי הקטע'],w:[['הַמִּלָּה הָאֲרֻכָּה בְּיוֹתֵר','המילה הארוכה ביותר'],['מִסְפַּר הַשּׁוּרוֹת','מספר השורות']],f:['לְעִתִּים הָרַעְיוֹן הַמֶּרְכָּזִי מְסֻכָּם בְּמִשְׁפָּט פְּתִיחָה אוֹ סִיּוּם.','לעיתים הרעיון המרכזי מסוכם במשפט פתיחה או סיום.']},
+ {q:['כֵּיצד מְפָרְשִׁים מִלָּה לְפִי הֶקְשֵׁר?','כיצד מפרשים מילה לפי הקשר?'],a:['בּוֹדְקִים אֶת הַמִּשְׁפָּטִים שֶׁסְּבִיבָהּ וְאֶת הַמַּצָּב','בודקים את המשפטים שסביבה ואת המצב'],w:[['סוֹפְרִים אֶת הָאוֹתִיּוֹת בַּשֵּׁם','סופרים את האותיות בשם'],['מְדַלְּגִים עָלֶיהָ','מדלגים עליה']],f:['הַהֶקְשֵׁר חוֹסֵךְ צֹרֶךְ בְּנִחוּשׁ עִוֵּר.','ההקשר חוסך צורך בניחוש עיוור.']},
+ {q:['מָהִי הַתְקָפַת מַעֲבָר בְּכַדּוּרֶגֶל?','מהי התקפת מעבר בכדורגל?'],a:['מַעֲבָר מָהִיר מֵהֲגָנָה לְהַתְקָפָה','מעבר מהיר מהגנה להתקפה'],w:[['הַחְלָפַת שׁוֹפֵט','החלפת שופט'],['זְרִיקַת כַּדּוּר בַּיָּד','זריקת כדור ביד']],f:['מְהִירוּת הַתְּגוּבָה אַחֲרֵי חֲטִיפָה מַפְתִּיעָה אֶת הַהֲגָנָה.','מהירות התגובה אחרי חטיפה מפתיעה את ההגנה.']},
+ {q:['מָה תַּפְקִיד הַקַּוָּן בְּמִגְרָשׁ?','מה תפקיד הקוון במגרש?'],a:['לְסַיֵּעַ לַשּׁוֹפֵט בְּזִיהוּי יְצִיאוֹת וְנִבְדָּלִים','לסייע לשופט בזיהוי יציאות ונבדלים'],w:[['לִמְכֹּר כַּרְטִיסִים','למכור כרטיסים'],['לְהַחְלִיף אֶת הַדֶּשֶׁא','להחליף את הדשא']],f:['הַקַּוָּן מְסַמֵּן בַּדֶּגֶל לְפִי שְׂדֵה הָרְאִיָּה שֶׁלּוֹ.','הקוון מסמן בדגל לפי שדה הראייה שלו.']},
+ {q:['מַהוּ "נִבְדָּל" (אוֹפְסַייד)?','מהו "נבדל" (אופסייד)?'],a:['מַצָּב שֶׁבּוֹ תּוֹקֵף מְקַדָּם מֵהַהֲגָנָה בְּרֶגַע הַמְּסִירָה','מצב שבו תוקף מקדם מההגנה ברגע המסירה'],w:[['בְּעִיטַת פְּתִיחָה','בעיטת פתיחה'],['הַפְסָקַת מַחֲצִית','הפסקת מחצית']],f:['הַחֻקָּה נוֹעֲדָה לִמְנֹעַ "הַמְתָּנָה" לְיַד הַשַּׁעַר.','החוקה נועדה למנוע "המתנה" ליד השער.']},
+ {q:['מָה מַשְׁמָעוּת "טַקְטִיקָה"?','מה משמעות "טקטיקה"?'],a:['תִּכְנוּן מַהֲלָכִים וְתַפְקִידִים בְּמִשְׂחָק','תכנון מהלכים ותפקידים במשחק'],w:[['צֶבַע הַחֻלְצָה','צבע החולצה'],['אֹרֶךְ הַמִּגְרָשׁ','אורך המגרש']],f:['טַקְטִיקָה טוֹבָה מַתְאִימָה לִיכוֹלוֹת הַקְּבוּצָה.','טקטיקה טובה מתאימה ליכולות הקבוצה.']},
+ {q:['לָמָּה חָשׁוּב חִמּוּם לִפְנֵי מִשְׂחָק?','למה חשוב חימום לפני משחק?'],a:['לְהָכִין אֶת הַשְּׁרִירִים וְהַקֶּשֶׁב לַמַּאֲמָץ','להכין את השרירים והקשב למאמץ'],w:[['לְקַצֵּר אֶת הַזְּמַן','לקצר את הזמן'],['לְהַסְתִּיר אֶת הַכַּדּוּר','להסתיר את הכדור']],f:['חִמּוּם מְבֻקָּר מַפְחִית אֶת הַסִּכּוּן לִפְצִיעָה.','חימום מבוקר מפחית את הסיכון לפציעה.']},
+ {q:['מָה פֵּרוּשׁ "אֶחְוָה קְבוּצָתִית"?','מה פירוש "אחווה קבוצתית"?'],a:['קֶשֶׁר שֶׁל תְּמִיכָה וְכָבוֹד בֵּין הַשַּׂחְקָנִים','קשר של תמיכה וכבוד בין השחקנים'],w:[['תַּחֲרוּת עַל כֶּסֶף','תחרות על כסף'],['הִתְעַלְּמוּת מֵחֲבֵרִים','התעלמות מחברים']],f:['קְבוּצָה מְלֻכֶּדֶת מִתְגַּבֶּרֶת גַּם עַל קְשָׁיִים.','קבוצה מלוכדת מתגברת גם על קשיים.']},
+ {q:['מָה הַהֶבְדֵּל בֵּין הַאֲרָכָה לְפֶנְדָּלִים?','מה ההבדל בין הארכה לפנדלים?'],a:['הַאֲרָכָה הִיא זְמַן מִשְׂחָק נוֹסָף; פֶּנְדָּלִים הֵם בְּעִיטוֹת הַכְרָעָה','הארכה היא זמן משחק נוסף; פנדלים הם בעיטות הכרעה'],w:[['אֵין בֵּינֵיהֶם כָּל הֶבְדֵּל','אין ביניהם כל הבדל'],['פֶּנְדָּלִים נִבְעָטִים מֵחֲצִי הַמִּגְרָשׁ','פנדלים נבעטים מחצי המגרש']],f:['בְּטַבְלַת לִיגָה רְגִילָה לֹא תָּמִיד יֵשׁ הַאֲרָכָה.','בטבלת ליגה רגילה לא תמיד יש הארכה.']},
+ {q:['מָה מַשְׁמָעוּת "מִשְׁמַעַת טַקְטִית"?','מה משמעות "משמעת טקטית"?'],a:['עֲמִידָה בַּתַּפְקִיד וּבַתִּכְנוּן לֹאֹרֶךְ הַמִּשְׂחָק','עמידה בתפקיד ובתכנון לאורך המשחק'],w:[['רִיצָה בְּלִי כִּוּוּן','ריצה בלי כיוון'],['וִכּוּחַ עִם הַשּׁוֹפֵט','ויכוח עם השופט']],f:['מִשְׁמַעַת טַקְטִית מְאַפְשֶׁרֶת לַקְּבוּצָה לִשְׁמֹר עַל מִבְנֶה.','משמעת טקטית מאפשרת לקבוצה לשמור על מבנה.']},
+ {q:['מַהוּ "הִלּוּךְ חוֹזֵר" בְּשִׁפּוּט?','מהו "הילוך חוזר" בשיפוט?'],a:['צְפִיָּה מוּאָטֶת בְּמַהֲלָךְ לְבֵרוּר פְּרָטִים','צפייה מואטת במהלך לבירור פרטים'],w:[['הַחְלָפַת תּוֹצָאָה מֵרֹאשׁ','החלפת תוצאה מראש'],['מְחִיקַת גּוֹל חֻקִּי','מחיקת גול חוקי']],f:['הַהַכְרָעָה הַסּוֹפִית נִשְׁאֶרֶת בִּידֵי גּוֹרְמֵי הַשִּׁפּוּט.','ההכרעה הסופית נשארת בידי גורמי השיפוט.']},
+ {q:['אֵיזוֹ מִלָּה הִיא שֵׁם עֶצֶם מֻפְשָׁט?','איזו מילה היא שם עצם מופשט?'],a:['הַתְמָדָה','התמדה'],w:[['כַּדּוּר','כדור'],['שַׁעַר','שער']],f:['שֵׁם עֶצֶם מֻפְשָׁט מְתָאֵר רַעְיוֹן אוֹ תְּכוּנָה שֶׁאֵינָם מֻחְשָׁשִׁים.','שם עצם מופשט מתאר רעיון או תכונה שאינם מוחשיים.']},
+ {q:['מָה פֵּרוּשׁ "הִתְעַלּוּת"?','מה פירוש "התעלות"?'],a:['הַפְגָּנַת רָמָה גְּבוֹהָה בִּמְיֻחָד בְּרֶגַע מַכְרִיעַ','הפגנת רמה גבוהה במיוחד ברגע מכריע'],w:[['יְרִידָה לַחֲדַר הַהַלְבָּשָׁה','ירידה לחדר ההלבשה'],['הַחְלָפַת נַעֲלַיִם','החלפת נעליים']],f:['רְגָעִים שֶׁל הִתְעַלּוּת זְכוּרִים לְעִתִּים קְרוֹבוֹת לְשָׁנִים.','רגעים של התעלות זכורים לעיתים קרובות לשנים.']},
+ {q:['מַהוּ "מִגְרָשׁ בֵּיתִי"?','מהו "מגרש ביתי"?'],a:['הָאִצְטַדְיוֹן הַקָּבוּעַ שֶׁל הַקְּבוּצָה','האצטדיון הקבוע של הקבוצה'],w:[['מִגְרָשׁ בְּמֶרְחָק אֶלֶף קִילוֹמֶטֶר','מגרש במרחק אלף קילומטר'],['מִגְרָשׁ בְּלִי שְׁעָרִים','מגרש בלי שערים']],f:['הַכָּרוּת עִם הַסְּבִיבָה יְכוֹלָה לְסַיֵּעַ לַקְּבוּצָה הַמְּאָרַחַת.','הכרות עם הסביבה יכולה לסייע לקבוצה המארחת.']},
+ {q:['מָה מַשְׁמָעוּת "פַּרְשָׁנוּת"?','מה משמעות "פרשנות"?'],a:['הַסְבָּרָה וּבְחִינָה שֶׁל מַהֲלָךְ אוֹ תּוֹפָעָה','הסברה ובחינה של מהלך או תופעה'],w:[['סְפִירַת דַּקּוֹת בִּלְבַד','ספירת דקות בלבד'],['בְּעִיטַת עֹנֶשִׁין','בעיטת עונשין']],f:['שְׁנֵי פַּרְשָׁנִים יְכוֹלִים לְהַדְגִּישׁ הֵיבֵטִים שׁוֹנִים שֶׁל אוֹתוֹ מִשְׂחָק.','שני פרשנים יכולים להדגיש היבטים שונים של אותו משחק.']},
+ {q:['לָמָּה כְּדַאי לְשַׁלֵּב בֵּין קְרִיאָה לִכְתִיבָה?','למה כדאי לשלב בין קריאה לכתיבה?'],a:['כְּדֵי לְעַבֵּד רַעְיוֹנוֹת וּלְחַזֵּק זִכָּרוֹן','כדי לעבד רעיונות ולחזק זיכרון'],w:[['כְּדֵי לְבַטֵּל אֶת הַהַפְסָקוֹת','כדי לבטל את ההפסקות'],['כְּדֵי לְהַאֲרִיךְ אֶת הַמִּשְׂחָק','כדי להאריך את המשחק']],f:['סִכּוּם קָצָר מְסַיֵּעַ לְזַהוֹת מָה נִשְׁאַר בָּרֹאשׁ.','סיכום קצר מסייע לזהות מה נשאר בראש.']},
+ {q:['מַהוּ "אֶתְגָּר" בִּלְמִידָה?','מהו "אתגר" בלמידה?'],a:['מְשִׂימָה שֶׁדּוֹרֶשֶׁת מַאֲמָץ וְחֲשִׁיבָה','משימה שדורשת מאמץ וחשיבה'],w:[['מְשִׂימָה שֶׁאֵין בָּהּ כָּל חִדּוּשׁ','משימה שאין בה כל חידוש'],['שְׁגִיאָה מֻחְלֶטֶת','שגיאה מוחלטת']],f:['אֶתְגָּר מֻתְאָם מְקַדֵּם הִתְפַּתְּחוּת.','אתגר מותאם מקדם התפתחות.']},
+ {q:['מָה פֵּרוּשׁ "סִכּוּם בִּקּוֹרְתִּי"?','מה פירוש "סיכום ביקורתי"?'],a:['הַצָּגַת הָעִקָּר תּוֹךְ בְּדִיקַת חֹזְקוֹת וּמִגְבָּלוֹת','הצגת העיקר תוך בדיקת חוזקות ומגבלות'],w:[['הַכְפָּשַׁת כָּל הַטֶּקְסְט','הכפשת כל הטקסט'],['שִׁכְפּוּל מִלָּה בְּמִלָּה','שכפול מילה במילה']],f:['בִּקֹּרֶת בּוֹנָה מְבַסֶּסֶת דְּבָרִים עַל הֶקְשֵׁר.','ביקורת בונה מבססת דברים על הקשר.']},
+ {q:['מָהִי "הֲגִינוּת סְפּוֹרְטִיבִית"?','מהי "הגינות ספורטיבית"?'],a:['כִּבּוּד הַחֻקִּים, הַשּׁוֹפֵט וְהַיָּרִיב','כיבוד החוקים, השופט והיריב'],w:[['נִצָּחוֹן בְּכָל מְחִיר','ניצחון בכל מחיר'],['הִתְעַלְּמוּת מֵעֲבֵרוֹת','התעלמות מעבירות']],f:['הֲגִינוּת הִיא חֵלֶק מִתַּרְבּוּת הַסְּפּוֹרְט.','הגינות היא חלק מתרבות הספורט.']},
+ {q:['מָה מַשְׁמָעוּת "הִתְמַקְּדוּת"?','מה משמעות "התמקדות"?'],a:['רִכּוּז קֶשֶׁב בַּמְּשִׂימָה הַמֶּרְכָּזִית','ריכוז קשב במשימה המרכזית'],w:[['הִסָּחְפוּת אַחֲרֵי כָּל רַעַשׁ','היסחפות אחרי כל רעש'],['סְגִירַת הָעֵינַיִם לְתָמִיד','סגירת העיניים לתמיד']],f:['הִתְמַקְּדוּת עוֹזֶרֶת לְזַהוֹת הִזְדַּמְּנוּיוֹת בַּזְּמַן.','התמקדות עוזרת לזהות הזדמנויות בזמן.']},
+ {q:['מַהוּ "מַדָּד" בְּסִכּוּם עוֹנָה?','מהו "מדד" בסיכום עונה?'],a:['קְנֵה מִדָּה לִבְדִיקַת הִתְקַדְּמוּת','קנה מידה לבדיקת התקדמות'],w:[['סוֹג שֶׁל כַּדּוּר','סוג של כדור'],['צֶבַע הַדֶּשֶׁא','צבע הדשא']],f:['מַדָּדִים מְגֻוָּנִים מַרְאִים תְּמוּנָה מְלֵאָה יוֹתֵר.','מדדים מגוונים מראים תמונה מלאה יותר.']},
+ {q:['לָמָּה כְּדַאי לִקְרֹא אֶת הַשְּׁאֵלָה עַד סוֹפָהּ?','למה כדאי לקרוא את השאלה עד סופה?'],a:['כְּדֵי לֹא לְפַסְפֵּס תְּנַאי אוֹ שְׁלִילָה','כדי לא לפספס תנאי או שלילה'],w:[['כְּדֵי לְהַאֲרִיךְ אֶת הַזְּמַן','כדי להאריך את הזמן'],['כְּדֵי לְשַׁנּוֹת אֶת הַכּוֹתֶרֶת','כדי לשנות את הכותרת']],f:['מִלִּים כְּמוֹ "לֹא" אוֹ "אֶלָּא" מְשַׁנּוֹת אֶת הַתְּשׁוּבָה.','מילים כמו "לא" או "אלא" משנות את התשובה.']},
+ {q:['מָה פֵּרוּשׁ "לְצַמְצֵם פַּעַר"?','מה פירוש "לצמצם פער"?'],a:['לְהַקְטִין אֶת הַהֶבְדֵּל בֵּין הַקְּבוּצוֹת','להקטין את ההבדל בין הקבוצות'],w:[['לְהַגְדִּיל אֶת הַמִּגְרָשׁ','להגדיל את המגרש'],['לְבַטֵּל אֶת הַשּׁוֹפֵט','לבטל את השופט']],f:['צִמְצוּם פַּעַר מְחַזֵּר אֶת הַמֶּתַח בַּמִּשְׂחָק.','צמצום פער מחזיר את המתח במשחק.']},
+ {q:['מַהוּ "תֵּאוּם" בֵּין שַׂחְקָנִים?','מהו "תיאום" בין שחקנים?'],a:['הַתְאָמַת תְּנוּעָה וְתִקְשׁוֹרֶת בַּזְּמַן אֱמֶת','התאמת תנועה ותקשורת בזמן אמת'],w:[['שִׂיחָה אַחֲרֵי הַשָּׁבוּעַ','שיחה אחרי השבוע'],['הַחְלָפַת מְדִינָה','החלפת מדינה']],f:['תֵּאוּם טוֹב נוֹלָד בְּאִמּוּנִים חוֹזְרִים.','תיאום טוב נולד באימונים חוזרים.']},
+ {q:['מָה מַשְׁמָעוּת "עֲמִידָה בַּלַּחַץ"?','מה משמעות "עמידה בלחץ"?'],a:['שְׁמִירָה עַל רִכּוּז גַּם כְּשֶׁהַמַּצָּב מַלְחִיץ','שמירה על ריכוז גם כשהמצב מלחיץ'],w:[['עֲצִירַת הַנְּשִׁימָה לְדַקָּה','עצירת הנשימה לדקה'],['עֲזִיבַת הַמִּגְרָשׁ','עזיבת המגרש']],f:['נְשִׁימָה מְבֻקֶּרֶת עוֹזֶרֶת לְהַרְגִּיעַ אֶת הַגּוּף.','נשימה מבוקרת עוזרת להרגיע את הגוף.']},
+ {q:['אֵיזוֹ מִלָּה קְרוֹבָה בְּמַשְׁמָעוּתָהּ לְ"מַסְקָנָה"?','איזו מילה קרובה במשמעותה ל"מסקנה"?'],a:['הַחְלָטָה מְבֻסֶּסֶת','החלטה מבוססת'],w:[['הַשְׁעָרָה בְּלִי בְּדִיקָה','השערה בלי בדיקה'],['בְּדִיחָה','בדיחה']],f:['מַסְקָנָה מְחֻבֶּרֶת לָרְאָיוֹת שֶׁקָּדְמוּ לָהּ.','מסקנה מחוברת לראיות שקדמו לה.']},
+ {q:['מָה הַיִּתְרוֹן שֶׁל כּוֹתֶרֶת מִשְׁנֶה?','מה היתרון של כותרת משנה?'],a:['מְסַיַּעַת לְנַוֵּט וּלְהָבִין אֶת מִבְנֶה הַטֶּקְסְט','מסייעת לנווט ולהבין את מבנה הטקסט'],w:[['מַחְלִיפָה אֶת הַתֹּכֶן','מחליפה את התוכן'],['מְקַצֶּרֶת אֶת הַשָּׁנָה','מקצרת את השנה']],f:['כּוֹתְרוֹת מִשְׁנֶה טוֹבוֹת לִקְרִיאָה עִיּוּנִית.','כותרות משנה טובות לקריאה עיונית.']},
+ {q:['מָה פֵּרוּשׁ "הִתְעַדְּכְנוּת"?','מה פירוש "התעדכנות"?'],a:['קַבָּלַת מֵידָע חָדָשׁ וְעַדְכָּנִי','קבלת מידע חדש ועדכני'],w:[['שִׁכְחָה מֻחְלֶטֶת','שכחה מוחלטת'],['כְּתִיבָה בְּעֵפָרוֹן','כתיבה בעיפרון']],f:['בַּסְּפּוֹרְט וּבַחֲדָשׁוֹת חָשׁוּב לִבְדֹּק מָתַי פֻּרְסַם הַמֵּידָע.','בספורט ובחדשות חשוב לבדוק מתי פורסם המידע.']},
+ {q:['מַהוּ "מְקוֹר אָמִין"?','מהו "מקור אמין"?'],a:['גּוֹרֵם שֶׁמַּצִּיג מֵידָע מְבֻסָּס וּבָדוּק','גורם שמציג מידע מבוסס ובדוק'],w:[['כָּל שְׁמוּעָה בָּרְחוֹב','כל שמועה ברחוב'],['כְּתֹבֶת בְּלִי תַּאֲרִיךְ','כתובת בלי תאריך']],f:['הַשְׁוָאָה בֵּין מְקוֹרוֹת מְסַיַּעַת לְאִמּוּת.','השוואה בין מקורות מסייעת לאימות.']},
+ {q:['מָה מַשְׁמָעוּת "שִׁקּוּם"?','מה משמעות "שיקום"?'],a:['תַּהֲלִיךְ חֲזָרָה לְתִפְקוּד אַחֲרֵי פְּצִיעָה','תהליך חזרה לתפקוד אחרי פציעה'],w:[['הַחְלָפַת מְדִינָה','החלפת מדינה'],['בִּטּוּל הַלִּיגָה','ביטול הליגה']],f:['שִׁקּוּם מְחַיֵּב לִוּוּי וְסַבְלָנוּת.','שיקום מחייב ליווי וסבלנות.']},
+ {q:['לָמָּה מְשַׁמֵּשׁ "דּוֹחַ סְטָטִיסְטִי"?','למה משמש "דוח סטטיסטי"?'],a:['לְהַצִּיג נְתוּנִים מִסְפָּרִיִּים לְהַשְׁוָאָה','להציג נתונים מספריים להשוואה'],w:[['לְהַחְלִיף אֶת הַשּׁוֹפֵט','להחליף את השופט'],['לְצַיֵּר אֶת הַמִּגְרָשׁ','לצייר את המגרש']],f:['נְתוּנִים צְרִיכִים פֵּרוּשׁ זָהִיר וְלֹא עִוּוּת.','נתונים צריכים פירוש זהיר ולא עיוות.']},
+ {q:['מַהוּ "קַו מְנַחֶה"?','מהו "קו מנחה"?'],a:['עִקָּרוֹן שֶׁעוֹזֵר לְקַבֵּל הַחְלָטוֹת עֲקֵבוֹת','עיקרון שעוזר לקבל החלטות עקובות'],w:[['קַו צָבוּעַ בְּלִי מַטָּרָה','קו צבוע בלי מטרה'],['חֹק סוֹדִי','חוק סודי']],f:['קַו מְנַחֶה שׁוֹמֵר עַל הֶמְשֵׁכִיּוּת.','קו מנחה שומר על המשכיות.']},
+ {q:['מָה פֵּרוּשׁ "הִתְנַדְּבוּת"?','מה פירוש "התנדבות"?'],a:['תְּרוּמַת זְמַן וּמַאֲמָץ מִבְּחִירָה חוֹפְשִׁית','תרומת זמן ומאמץ מבחירה חופשית'],w:[['עֲבוֹדָה בְּכֹפְיָה','עבודה בכפייה'],['תַּשְׁלוּם כָּפוּל','תשלום כפול']],f:['הִתְנַדְּבוּת מְחַזֶּקֶת אֶת הַקְּהִילָה.','התנדבות מחזקת את הקהילה.']},
+ {q:['מַהוּ "מַאֲמָץ מְשֻׁתָּף"?','מהו "מאמץ משותף"?'],a:['עֲבוֹדָה שֶׁל כַּמָּה אֲנָשִׁים לְמַטָּרָה אֲחִידָה','עבודה של כמה אנשים למטרה אחידה'],w:[['רִיצָה בְּכִוּוּנִים הֲפוּכִים','ריצה בכיוונים הפוכים'],['הִתְעַלְּמוּת מֵהַמְּשִׂימָה','התעלמות מהמשימה']],f:['שִׁיתּוּף פְּעֻלָּה מְחַלֵּק אֶת הָעֹמֶס.','שיתוף פעולה מחלק את העומס.']},
+ {q:['מָה מַשְׁמָעוּת "בְּהִתְלַהֲבוּת"?','מה משמעות "בהתלהבות"?'],a:['בְּחִיוּת וּבְהִתְרַגְּשׁוּת חִיּוּבִית','בחיות ובהתרגשות חיובית'],w:[['בְּאָדִישׁוּת מֻחְלֶטֶת','באדישות מוחלטת'],['בְּעֶצֶב עָמֹק','בעצב עמוק']],f:['הִתְלַהֲבוּת מְדַבֶּקֶת בַּסְּבִיבָה.','התלהבות מדבקת בסביבה.']},
+ {q:['לָמָּה כְּדַאי לְהַבְחִין בֵּין מָקוֹר לְסִכּוּם?','למה כדאי להבחין בין מקור לסיכום?'],a:['כְּדֵי לָדַעַת מָה הַמֵּידָע הַמָּקוֹרִי וּמָה הַפֵּרוּשׁ','כדי לדעת מה המידע המקורי ומה הפירוש'],w:[['כְּדֵי לִמְחֹק אֶת הַמָּקוֹר','כדי למחוק את המקור'],['כְּדֵי לְקַצֵּר אֶת הַשָּׁנָה','כדי לקצר את השנה']],f:['הַבְחָנָה זוֹ מְסַיַּעַת לְמִנּוּעַ טָעֻיּוֹת.','הבחנה זו מסייעת למניעת טעויות.']},
+ {q:['מַהוּ "הֶישֵּׂג מַרְשִׁים"?','מהו "הישג מרשים"?'],a:['תּוֹצָאָה מְצֻטַּיֶּנֶת שֶׁמַּרְאָה הִתְקַדְּמוּת','תוצאה מצטיינת שמראה התקדמות'],w:[['מִשְׂחָק שֶׁבֻּטַּל','משחק שבוטל'],['טָעוּת חוֹזֶרֶת','טעות חוזרת']],f:['הֶישֵּׂג נִבְחָן לְפִי הַתְּהִילִים וְהַתְּנָאִים.','הישג נבחן לפי התהליכים והתנאים.']},
+ {q:['מָה פֵּרוּשׁ "שְׁלִיטָה בַּקֶּצֶב"?','מה פירוש "שליטה בקצב"?'],a:['יְכֹלֶת לְהָאִיץ אוֹ לְהָאִיט לְפִי הַצֹּרֶךְ','יכולת להאיץ או להאיט לפי הצורך'],w:[['רִיצָה בַּמָּקוֹם בִּלְבַד','ריצה במקום בלבד'],['עֲצִירַת הַשָּׁעוֹן','עצירת השעון']],f:['שְׁלִיטָה בַּקֶּצֶב שׁוֹמֶרֶת עַל אֵנֶרְגִּיָּה.','שליטה בקצב שומרת על אנרגיה.']}
+]);
+
+/* 60 מילים לקריאה בלי ניקוד */
+var PLAIN=makePlain([
+ ['התמדה','הִתְמָדָה','🎯'],['טקטיקה','טַקְטִיקָה','📋'],['הכרעה','הַכְרָעָה','⚖️'],['פרשנות','פַּרְשָׁנוּת','🎙️'],
+ ['הקשר','הֶקְשֵׁר','🔗'],['מסקנה','מַסְקָנָה','🧠'],['עובדה','עֻבְדָּה','📌'],['דעה','דֵּעָה','💬'],
+ ['אסטרטגיה','אִסְטְרָטֶגְיָה','🗺️'],['תיאום','תֵּאוּם','🤝'],['סבלנות','סַבְלָנוּת','⏳'],['תנופה','תְּנוּפָה','🚀'],
+ ['התאוששות','הִתְאוֹשְׁשׁוּת','🩺'],['משמעת','מִשְׁמַעַת','📐'],['נבחרת','נִבְחֶרֶת','🛡️'],['ארכיון','אַרְכִיוֹן','📚'],
+ ['ביקורת','בִּקֹּרֶת','🔎'],['ראיה','רְאָיָה','📄'],['אווירה','אֲוִירָה','🏟️'],['אתגר','אֶתְגָּר','⛰️'],
+ ['שיקול','שִׁקּוּל','🧭'],['התעלות','הִתְעַלּוּת','✨'],['הגינות','הֲגִינוּת','🏅'],['יוזמה','יֹזְמָה','💡'],
+ ['התנדבות','הִתְנַדְּבוּת','❤️'],['תורנות','תּוֹרָנוּת','🔄'],['הגנה','הֲגָנָה','🧱'],['התקפה','הַתְקָפָה','⚡'],
+ ['מסירה','מְסִירָה','🎯'],['חטיפה','חֲטִיפָה','💨'],['הארכה','הַאֲרָכָה','⏱️'],['פנדל','פֶּנְדָּל','🥅'],
+ ['קוון','קַוָּן','🚩'],['הילוך','הִלּוּךְ','🎬'],['מדד','מַדָּד','📊'],['מקור','מָקוֹר','🏛️'],
+ ['סיכום','סִכּוּם','📝'],['תצפית','תַּצְפִּית','🔭'],['התלהבות','הִתְלַהֲבוּת','🔥'],['אחווה','אַחְוָה','🫂'],
+ ['שיקום','שִׁקּוּם','🩹'],['הערכה','הַעֲרָכָה','📈'],['תגובה','תְּגוּבָה','⚙️'],['מבנה','מִבְנֶה','🏗️'],
+ ['הישג','הֵישֵּׂג','🏆'],['חוקה','חֻקָּה','📖'],['עמדה','עֶמְדָּה','🗣️'],['תוצאה','תּוֹצָאָה','🔢'],
+ ['מחצית','מַחֲצִית','🌗'],['התמקדות','הִתְמַקְּדוּת','🎯'],['הסברה','הַסְבָּרָה','📢'],['חקירה','חֲקִירָה','🕵️'],
+ ['שינוי','שִׁנּוּי','🔀'],['התפתחות','הִתְפַּתְּחוּת','🌱'],['התגברות','הִתְגַּבְּרוּת','💪'],['עמידה','עֲמִידָה','🧍'],
+ ['הכנה','הֲכָנָה','🧰'],['קצב','קֶצֶב','🥁'],['היגיון','הִגָּיוֹן','🧩'],['סדר','סֵדֶר','🗂️']
+]);
+
+var CARDS=[
+ ['g5-1',['אֵלִי אוֹחָנָה','אלי אוחנה'],'⚽',['אַגָּדַת בֵּיתָ"ר','אגדת בית"ר']],
+ ['g5-2',['אוּרִי מַלְמִילְיָאן','אורי מלמיליאן'],'🎯',['אַגָּדַת בֵּיתָ"ר','אגדת בית"ר']],
+ ['g5-3',['יוֹסִי בְּנָיוֹן','יוסי בניון'],'⭐',['קַפְּטֶן הַנִּבְחֶרֶת','קפטן הנבחרת']],
+ ['g5-4',['מָרְדְּכַי שְׁפִּיגְלֶר','מרדכי שפיגלר'],'🌎',['גּוֹל בַּמּוּנְדִּיאָל','גול במונדיאל']],
+ ['g5-5',['אָבִי כֹּהֵן','אבי כהן'],'🔴',['רִאשׁוֹן בְּלִיבֶרְפּוּל','ראשון בליברפול']],
+ ['g5-6',['חַיִּים רֵבִיבוֹ','חיים רביבו'],'☀️',['כּוֹכָב בִּסְפָרַד','כוכב בספרד']],
+ ['g5-7',['אֵיָל בֶּרְקוֹבִיץ׳','אייל ברקוביץ׳'],'🪄',['קוֹסֵם הַמְּסִירוֹת','קוסם המסירות']],
+ ['g5-8',['דּוּדוּ אַוָּאט','דודו אוואט'],'🧤',['שׁוֹעֵר בִּסְפָרַד','שוער בספרד']],
+ ['g5-9',['אִצְטַדְיוֹן טֶדִּי','אצטדיון טדי'],'🏟️',['הַבַּיִת שֶׁל בֵּיתָ"ר','הבית של בית"ר']],
+ ['g5-10',['הַמְּנוֹרָה','המנורה'],'🕎',['הַסֵּמֶל שֶׁל בֵּיתָ"ר','הסמל של בית"ר']],
+ ['g5-11',['הַצָּעִיף הַצָּהֹב','הצעיף הצהוב'],'🧣',['שֶׁל כָּל אוֹהֵד','של כל אוהד']],
+ ['g5-12',['הָאַרְיֵה הַיְּרוּשַׁלְמִי','האריה הירושלמי'],'🦁',['סֵמֶל הָעִיר','סמל העיר']],
+ ['g5-13',['תֹּף הַיָּצִיעַ','תוף היציע'],'🥁',['בּוּם, בּוּם!','בום, בום!']],
+ ['g5-14',['נַעֲלֵי הַזָּהָב','נעלי הזהב'],'👟',['לְמַלְךְּ הַשְּׁעָרִים','למלך השערים']],
+ ['g5-15',['גְּבִיעַ הַמְּדִינָה','גביע המדינה'],'🏆',['הַגָּבִיעַ הַגָּדוֹל','הגביע הגדול']]
+];
+var PRAISE_TEMPLATES=[
+  'גּוֹל! כָּל הַכָּבוֹד, {name}!',
+  'בּוּל בַּחִבּוּרִים, {name}!',
+  'מְצֻיָּן, {name} · כִּתָּה ה׳!',
+  'חֲשִׁיבָה חַדָּה, {name}!',
+  'אַלּוּף, {name}!',
+  '{name}, אַתָּה תּוֹתָח! ⚽',
+  'דִּיּוּק מַרְשִׁים, {name}! ⚽'
+];
+var MODES={
+  tower:{c:'y',title:'הַתְקָפָה מִתְפָּרֶצֶת',n:3,glyph:'🏃',desc:'משפטים מורכבים שמתארכים מילה אחרי מילה'},
+  flash:{c:'k',title:'הָעֵינַיִם שֶׁל הַשּׁוֹעֵר',n:10,glyph:'🧤',desc:'הבחנה בין מילים דומות ברמת כיתה ה׳'},
+  cloze:{c:'k',title:'הַשְׁלֵם אֶת הַמִּשְׁפָּט',n:8,glyph:'🥅',desc:'השלמת מילה לפי הקשר ומשמעות'},
+  story:{c:'y',title:'סִפּוּרֵי כַּדּוּרֶגֶל',n:5,glyph:'📖',desc:'10 סיפורים מקוריים ו-5 שאלות עומק לכל סיפור'},
+  quiz:{c:'y',title:'חִידוֹן כַּדּוּרֶגֶל',n:8,glyph:'🏆',desc:'40 חידות על הבנת הנקרא, עובדה ודעה והקשר'},
+  plain:{c:'k',title:'קְרִיאָה בְּלִי נִקּוּד',n:10,glyph:'א?',desc:'60 מילים מתקדמות ללא ניקוד'}
+};
+
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function load(k,d){try{var v=localStorage.getItem(STORAGE_PREFIX+k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(STORAGE_PREFIX+k,JSON.stringify(v));}catch(e){}}
+function T(p){return S.nq?p[0]:p[1];}
+function cleanName(raw){return String(raw||'').replace(/\s+/g,' ').trim().slice(0,24);}
+function playerName(){return S.playerName||'השחקן';}
+function praise(){return pick(PRAISE_TEMPLATES).replace(/\{name\}/g,playerName());}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+var S={screen:'home',mode:null,q:0,round:[],cur:null,first:true,stars:0,lock:false,tok:0,
+  playerName:cleanName(load('name','')),
+  total:load('total',0),sound:load('sound',true),flash:load('flash',2000),nq:load('nq',true),
+  stats:load('stats',{}),best:load('best',{}),cards:load('cards',[]),caught:null,
+  showOnboarding:false};
+S.showOnboarding=!S.playerName;
+
+var BALL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#fff" stroke="#141414" stroke-width="1.6"/><path d="M12 8l3.4 2.5-1.3 4h-4.2l-1.3-4z" fill="#141414"/><path d="M12 8V2.6M15.4 10.5l5.1-1.6M14.1 14.5l3.2 4.4M9.9 14.5l-3.2 4.4M8.6 10.5L3.5 8.9" stroke="#141414" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>';
+var BALL_EMPTY='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="3 2.5"/></svg>';
+var HOME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg>';
+var SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6"/><path d="M19 6.5a8 8 0 0 1 0 11"/></svg>';
+var MUTE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>';
+
+var actx=null;
+function ac(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();return actx;}
+function tone(seq){
+  if(!S.sound)return;
+  try{
+    var a=ac(),t0=a.currentTime;
+    seq.forEach(function(n){
+      var o=a.createOscillator(),g=a.createGain();
+      o.type='triangle';o.frequency.value=n[0];
+      g.gain.setValueAtTime(0.0001,t0+n[1]);
+      g.gain.exponentialRampToValueAtTime(0.22,t0+n[1]+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t0+n[1]+n[2]);
+      o.connect(g);g.connect(a.destination);
+      o.start(t0+n[1]);o.stop(t0+n[1]+n[2]+0.05);
+    });
+  }catch(e){}
+}
+function whistle(parts){
+  if(!S.sound)return;
+  try{
+    var a=ac(),t0=a.currentTime;
+    parts.forEach(function(p){
+      var o=a.createOscillator(),lfo=a.createOscillator(),ld=a.createGain(),g=a.createGain();
+      o.type='sine';o.frequency.value=2750;
+      lfo.frequency.value=32;ld.gain.value=140;lfo.connect(ld);ld.connect(o.frequency);
+      g.gain.setValueAtTime(0.0001,t0+p[0]);
+      g.gain.setValueAtTime(0.09,t0+p[0]+0.02);
+      g.gain.setValueAtTime(0.09,t0+p[0]+p[1]-0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001,t0+p[0]+p[1]);
+      o.connect(g);g.connect(a.destination);
+      o.start(t0+p[0]);lfo.start(t0+p[0]);o.stop(t0+p[0]+p[1]+0.05);lfo.stop(t0+p[0]+p[1]+0.05);
+    });
+  }catch(e){}
+}
+function cheer(){
+  if(!S.sound)return;
+  try{
+    var a=ac(),len=a.sampleRate*1.8,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);
+    for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+    var src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t0=a.currentTime+0.15;
+    src.buffer=buf;f.type='bandpass';f.frequency.value=1100;f.Q.value=0.7;
+    g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.16,t0+0.35);g.gain.exponentialRampToValueAtTime(0.0001,t0+1.7);
+    src.connect(f);f.connect(g);g.connect(a.destination);src.start(t0);src.stop(t0+1.8);
+  }catch(e){}
+}
+var GOOD=[[660,0,.14],[990,.11,.28]],BAD=[[260,0,.18],[200,.14,.24]],WIN=[[523,0,.16],[659,.14,.16],[784,.28,.16],[1046,.42,.45]];
+var heVoice=null,voicesKnown=false;
+function loadVoices(){
+  try{
+    var vs=window.speechSynthesis.getVoices();
+    if(vs&&vs.length){
+      var had=voicesKnown;voicesKnown=true;
+      heVoice=vs.filter(function(v){return /^(he|iw)/i.test(v.lang);})[0]||null;
+      if(S.screen==='home'&&!had)render();
+    }
+  }catch(e){}
+}
+if('speechSynthesis' in window){loadVoices();try{window.speechSynthesis.onvoiceschanged=loadVoices;}catch(e){}}
+function speak(text,rate){
+  if(!S.sound||!('speechSynthesis' in window))return;
+  try{
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text.replace(/"/g,''));
+    u.lang='he-IL';u.rate=rate||0.85;if(heVoice)u.voice=heVoice;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function hush(){try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}}
+
+function stat(firstTry){
+  var s=S.stats[S.mode]||[0,0];s[0]++;if(firstTry)s[1]++;S.stats[S.mode]=s;save('stats',S.stats);
+}
+function startMode(m){
+  S.mode=m;S.q=0;S.stars=0;S.tok++;S.caught=null;
+  var n=MODES[m].n,r=[],p;
+  if(m==='story'){
+    var last=load('lastStory',-1),idx;
+    do{idx=Math.floor(Math.random()*STORIES.length);}while(STORIES.length>1&&idx===last);
+    save('lastStory',idx);
+    r=STORIES[idx].qs.map(function(q){return {st:STORIES[idx],q:q};});
+  }else{
+    if(m==='tower')p=TOWER.map(function(s,i){return {s:s,i:i};});
+    else if(m==='flash'){p=[];GROUPS.forEach(function(g){g.forEach(function(w,i){p.push({g:g,i:i});});});}
+    else if(m==='cloze')p=CLOZE;
+    else if(m==='quiz')p=QUIZ;
+    else p=PLAIN;
+    r=shuffle(p).slice(0,n);
+  }
+  S.round=r;makeQ();S.screen='game';render();afterRender();
+  whistle([[0,.18]]);
+  try{if(location.hash!=='#play')location.hash='play';}catch(e){}
+}
+function makeQ(){
+  var m=S.mode,x=S.round[S.q],c;
+  if(m==='flash'){c={w:x.g[x.i],ans:x.g[x.i],phase:'show',opts:shuffle(x.g)};}
+  else if(m==='cloze'){c={s:x.s,ans:x.a,opts:shuffle([x.a].concat(x.w))};}
+  else if(m==='quiz'){c={q:x.q,f:x.f,ans:x.a,opts:shuffle([x.a].concat(x.w))};}
+  else if(m==='plain'){c={w:x,ans:x,hint:false,opts:shuffle([x].concat(shuffle(PLAIN.filter(function(o){return o!==x;})).slice(0,3)))};}
+  else if(m==='story'){c={st:x.st,q:x.q[0],ans:x.q[1],opts:shuffle(x.q.slice(1))};}
+  else if(m==='tower'){c={s:x.s,i:x.i,line:1,phase:'build',t0:0,time:0,rec:false};}
+  S.cur=c;S.first=true;S.lock=false;
+}
+function afterRender(){
+  if(S.screen==='game'&&S.mode==='flash'&&S.cur.phase==='show'){
+    var tok=++S.tok;
+    setTimeout(function(){
+      if(tok!==S.tok||S.screen!=='game'||S.mode!=='flash')return;
+      S.cur.phase='pick';render();
+    },S.flash);
+  }
+}
+function words(){return T(S.cur.s).split(' ');}
+function sayPrompt(){
+  var c=S.cur,m=S.mode;
+  if(m==='cloze')speak(c.s[0].replace('___','...'));
+  else if(m==='story')speak(c.st.x[0],0.88);
+  else if(m==='quiz')speak(c.q[0]);
+  else if(m==='tower')speak(c.s[0].split(' ').slice(0,c.line).join(' '));
+}
+function answer(i,btn){
+  if(S.lock)return;
+  var c=S.cur,fb=document.getElementById('fb');
+  if(c.opts[i]===c.ans){
+    S.lock=true;btn.classList.add('ok');
+    if(S.first){S.stars++;S.total++;save('total',S.total);}
+    stat(S.first);
+    var pill=document.querySelector('.bar .pill b');if(pill)pill.textContent=S.stars;
+    tone(GOOD);fb.className='fb heb';fb.textContent=praise();
+    if(S.mode==='cloze'){var bl=document.querySelector('.blank');if(bl)bl.textContent=T(c.ans);speak(c.s[0].replace('___',c.ans[0]));}
+    else if(S.mode==='flash')speak(c.w[0]);
+    else if(S.mode==='plain'){var pw=document.querySelector('.pointed');if(!pw)document.querySelector('.prompt').insertAdjacentHTML('beforeend','<div class="pointed heb">'+c.w[1]+'</div>');speak(c.w[1]);}
+    if(S.mode==='quiz'){
+      var last=S.q+1>=S.round.length;
+      document.getElementById('fact').innerHTML='<div class="factbox"><div class="fact t-y heb"><b>הֲיָדַעְתָּ? 💡</b>'+T(c.f)+'</div>'+
+        '<button class="btn primary heb" data-act="next">'+(last?'לִשְׁרִיקַת הַסִּיּוּם ←':'לַחִידָה הַבָּאָה ←')+'</button></div>';
+      speak(c.f[0]);
+      return;
+    }
+    setTimeout(next,1700);
+  }else{
+    S.first=false;btn.classList.add('no');btn.disabled=true;
+    tone(BAD);fb.className='fb heb try';
+    fb.textContent=S.mode==='story'?'בְּדֹק שׁוּב בַּטֶּקְסְט אוֹ בַּהֶקְשֵׁר':S.mode==='quiz'?'חֲשֹׁב עַל הָרְאָיוֹת וְנַסֵּה שׁוּב':'כִּמְעַט, '+playerName()+'! בְּחַן שׁוּב אֶת הָאוֹתִיּוֹת';
+  }
+}
+function next(){
+  S.q++;
+  if(S.q>=S.round.length){finish();return;}
+  makeQ();render();afterRender();window.scrollTo(0,0);
+}
+function finish(){
+  S.tok++;
+  var n=S.round.length;
+  if(S.stars>=Math.ceil(n*0.6)){
+    var left=CARDS.filter(function(d){return S.cards.indexOf(d[0])<0;});
+    if(left.length){var d=pick(left);S.cards.push(d[0]);save('cards',S.cards);S.caught=d;}
+    else S.caught='all';
+  }else S.caught=null;
+  S.screen='end';render();
+  whistle([[0,.16],[.24,.16],[.48,.55]]);
+  setTimeout(function(){tone(WIN);if(S.caught)cheer();},1100);
+}
+function towerStep(){
+  var c=S.cur,n=words().length;
+  if(c.phase==='build'){
+    if(c.line<n){c.line++;tone([[880,0,.09]]);render();}
+    else{c.phase='ready';render();}
+  }else if(c.phase==='ready'){
+    c.phase='timing';c.t0=Date.now();whistle([[0,.15]]);render();tickTimer();
+  }else if(c.phase==='timing'){
+    c.time=(Date.now()-c.t0)/1000;c.phase='done';
+    var key=c.i+'-'+(S.nq?'n':'p'),b=S.best[key];
+    c.rec=false;
+    if(c.time>=0.8&&(!b||c.time<b)){c.rec=!!b;S.best[key]=Math.round(c.time*10)/10;save('best',S.best);}
+    S.stars++;S.total++;save('total',S.total);stat(true);
+    tone(c.rec?WIN:GOOD);if(c.rec)cheer();render();
+  }else{next();}
+}
+function tickTimer(){
+  var tok=++S.tok;
+  (function loop(){
+    if(tok!==S.tok||S.screen!=='game'||S.mode!=='tower'||S.cur.phase!=='timing')return;
+    var el=document.getElementById('timer');
+    if(el)el.textContent=((Date.now()-S.cur.t0)/1000).toFixed(1);
+    setTimeout(loop,100);
+  })();
+}
+
+function showConfirm(){
+  if(document.getElementById('exitModal'))return;
+  $app.insertAdjacentHTML('beforeend','<div class="modal" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitTitle"><div class="sheet"><div class="face" aria-hidden="true">🤔</div><h2 class="heb" id="exitTitle">'+esc(playerName())+', לָצֵאת מֵהַמִּגְרָשׁ?</h2><p class="heb">הַמִּשְׂחָק יַתְחִיל מֵהַהַתְחָלָה · '+GRADE_LABEL+'</p><button class="btn go heb" data-act="stay">מַמְשִׁיכִים לְשַׂחֵק</button><button class="btn heb" data-act="leave">יוֹצְאִים</button></div></div>');
+}
+function hideConfirm(){var m=document.getElementById('exitModal');if(m)m.remove();}
+function leaveGame(){
+  hideConfirm();hush();S.tok++;go('home');
+  try{if(location.hash==='#play')history.back();}catch(e){}
+}
+window.addEventListener('hashchange',function(){
+  if(location.hash!=='#play'&&S.screen==='game'){showConfirm();try{location.hash='play';}catch(e){}}
+});
+
+function nqBtn(full){
+  return '<button class="nq heb" data-act="nq" aria-pressed="'+S.nq+'" aria-label="ניקוד '+(S.nq?'מופעל':'כבוי')+'"><b>'+(S.nq?'אָ':'א')+'</b>'+(full?(S.nq?'עִם נִקּוּד':'בְּלִי נִקּוּד'):'')+'</button>';
+}
+function tile(m,wide){
+  var d=MODES[m];
+  return '<button class="tile t-'+d.c+(wide?' wide':'')+'" data-act="mode" data-mode="'+m+'"><span class="glyph heb">'+d.glyph+'</span><span><span class="tt heb" style="display:block">'+d.title+'</span><span class="td">'+d.desc+'</span></span></button>';
+}
+function renderOnboardingModal(){
+  if(!S.showOnboarding)return '';
+  return '<div class="modal" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameTitle"><div class="sheet"><div class="face" aria-hidden="true">⚽</div><h2 class="heb" id="nameTitle">אֵיךְ קוֹרְאִים לְךָ?</h2><p class="heb">הַשֵּׁם יְלַוֶּה אוֹתְךָ בַּמִּשְׂחָקִים · '+GRADE_LABEL+'</p><input class="name-input heb" id="onboardName" type="text" maxlength="24" placeholder="למשל: עידו, נועה, אליה..." value="'+esc(S.playerName)+'" autocomplete="given-name"><button class="btn go heb" data-act="saveOnboard">הַתְחֵל לְשַׂחֵק</button></div></div>';
+}
+function renderHome(){
+  var note='';
+  if(!('speechSynthesis' in window))note='המכשיר הזה לא יכול להקריא בקול. אפשר לשחק גם בלי.';
+  else if(voicesKnown&&!heVoice)note='אין במכשיר קול בעברית, ולכן כפתור הרמקול לא יקריא. ההוראות לתיקון נמצאות בכפתור "למבוגרים · כיתה ה׳".';
+  return '<header class="hello"><div style="position:relative;z-index:1"><p class="kick heb">'+GRADE_LABEL+' · יְרוּשָׁלַיִם</p><h1 class="heb">שָׁלוֹם '+esc(playerName())+'! ⚽</h1><p class="sub heb">הַרְפַּתְקַת קְרִיאָה · '+GRADE_LABEL+'</p></div>'+
+    '<div class="pill" aria-label="'+S.total+' גולים">'+BALL+'<b>'+S.total+'</b></div></header>'+
+    '<p class="sec heb">⚽ קְרִיאָה שׁוֹטֶפֶת</p><div class="tiles">'+tile('tower')+tile('flash')+'</div>'+
+    '<p class="sec heb">💡 הֲבָנַת הַנִּקְרָא</p><div class="tiles">'+tile('cloze')+tile('story')+'</div>'+
+    '<p class="sec heb">🏆 חִידוֹת וּקְרִיאָה בְּלִי עֶזְרָה</p><div class="tiles">'+tile('quiz')+tile('plain')+
+    '<button class="tile wide album t-k" data-act="dex"><span class="glyph">🎴</span><span><span class="tt heb" style="display:block">הָאַלְבּוֹם שֶׁל '+esc(playerName())+' ('+GRADE_LABEL+')</span><span class="td">'+S.cards.length+' מתוך '+CARDS.length+' קלפים. כל סיבוב טוב = קלף חדש!</span></span></button></div>'+
+    (note?'<p class="note">'+note+'</p>':'')+
+    '<div class="foot">'+nqBtn(true)+'<button class="ghost" data-act="settings">למבוגרים · '+GRADE_LABEL+'</button>'+
+    '<button class="round" data-act="sound" aria-pressed="'+S.sound+'" aria-label="'+(S.sound?'השתקה':'הפעלת צליל')+'">'+(S.sound?SPK:MUTE)+'</button></div>'+
+    renderOnboardingModal();
+}
+function optBtns(cls){
+  return S.cur.opts.map(function(o,i){return '<button class="opt '+cls+' heb" data-act="ans" data-i="'+i+'">'+T(o)+'</button>';}).join('');
+}
+function renderGame(){
+  var c=S.cur,m=MODES[S.mode],prompt='',q='',opts='',cols='c1',tip='',say=true,extra='';
+  if(S.mode==='flash'){
+    say=false;
+    if(c.phase==='show'){
+      prompt='<div class="flashword heb">'+T(c.w)+'</div>';
+      q='הִסְתַּכֵּל טוֹב, כְּמוֹ שׁוֹעֵר...';opts='<div class="wait heb">👀</div>';
+    }else{
+      prompt='<div class="hidden-q" aria-hidden="true">?</div><button class="again heb" data-act="reshow">לְהַרְאוֹת שׁוּב</button>';
+      q='אֵיזוֹ מִלָּה רָאִיתָ?';cols='c2';opts=optBtns('wordmid');
+    }
+  }else if(S.mode==='cloze'){
+    prompt='<p class="sentence heb">'+T(c.s).replace(/___([.,!?]?)/,'<span style="white-space:nowrap"><span class="blank" style="display:inline-block;min-width:2.4em;border-bottom:4px solid var(--c);color:var(--c)">?</span>$1</span>')+'</p>';
+    q='אֵיזוֹ מִלָּה מַתְאִימָה לְהֶקְשֵׁר?';cols=c.opts.some(function(o){return o[1].length>6;})?'c1':'c3';opts=optBtns('wordmid');
+  }else if(S.mode==='quiz'){
+    prompt='<p class="qn heb">חִידָה '+(S.q+1)+' מִתּוֹךְ '+S.round.length+'</p><p class="quizq heb">'+T(c.q)+'</p>';
+    opts=optBtns('txt');
+  }else if(S.mode==='plain'){
+    say=false;
+    prompt='<div class="plainword heb">'+c.w[0]+'</div>'+(c.hint?'<div class="pointed heb">'+c.w[1]+'</div>':'<button class="hint heb" data-act="hint">💡 רֶמֶז: לְהַרְאוֹת נִקּוּד</button>');
+    q='מָה כָּתוּב כָּאן? בְּחַר סֵמֶל מַתְאִים';cols='c2';
+    opts=c.opts.map(function(o,i){return '<button class="opt emo" data-act="ans" data-i="'+i+'" aria-label="סמל '+(i+1)+'"><span aria-hidden="true">'+o[2]+'</span></button>';}).join('');
+    tip='<p class="tip heb">קְרָא בְּשֶׁקֶט וְהֵעָזֵר בְּהֶקְשֵׁר הָאוֹתִיּוֹת. רֶמֶז עוֹלֶה גּוֹל.</p>';
+  }else if(S.mode==='story'){
+    prompt='<h2 class="story-t heb">'+T(c.st.t)+'</h2><p class="story heb">'+T(c.st.x)+'</p>';
+    extra='<p class="qn heb">שְׁאֵלָה '+(S.q+1)+' מִתּוֹךְ '+S.round.length+'</p><p class="sq heb">'+T(c.q)+'</p>';
+    opts=optBtns('txt');
+  }else if(S.mode==='tower'){
+    var w=words();
+    if(c.phase==='build'||c.phase==='ready'){
+      var lines='';
+      for(var i=1;i<=c.line;i++)lines+='<p class="tline heb'+(i===c.line?' now':'')+'">'+w.slice(0,i).join(' ')+'</p>';
+      prompt='<div class="tower">'+lines+'</div>';
+      if(c.phase==='build'){
+        q=c.line===1?esc(playerName())+', קְרָא בְּקוֹל אֶת הַשּׁוּרָה':'עוֹד מִלָּה! קְרָא שׁוּב אֶת כָּל הַשּׁוּרָה';
+        opts='<div class="row"><button class="btn go heb" data-act="tw">קָרָאתִי! ✓</button></div>';
+      }else{
+        q='עַכְשָׁו קְרָא אֶת כָּל הַמִּשְׁפָּט בְּשֶׁטֶף, כְּמוֹ הַתְקָפָה מִתְפָּרֶצֶת! ⚽';
+        opts='<div class="row"><button class="btn primary heb" data-act="tw">⏱ שְׁרִיקַת פְּתִיחָה</button></div>';
+      }
+    }else if(c.phase==='timing'){
+      say=false;prompt='<p class="sentence heb">'+w.join(' ')+'</p><div class="timer" id="timer">0.0</div>';
+      opts='<div class="row"><button class="btn go heb" data-act="tw">סִיַּמְתִּי!</button></div>';
+    }else{
+      say=false;var b=S.best[c.i+'-'+(S.nq?'n':'p')];
+      prompt='<p class="sentence heb">'+w.join(' ')+'</p><div class="timer">'+c.time.toFixed(1)+'</div>';
+      extra='<p class="big-msg heb'+(c.rec?' record':'')+'">'+(c.rec?'🏆 שִׂיא חָדָשׁ, '+esc(playerName())+'! 🏆':praise())+'</p>'+
+        (b&&!c.rec?'<p class="tip heb">הַשִּׂיא שֶׁלְּךָ בַּמִּשְׁפָּט הַזֶּה: '+b+' שְׁנִיּוֹת</p>':'');
+      opts='<div class="row"><button class="btn primary heb" data-act="tw">מַמְשִׁיכִים ←</button></div>';
+    }
+  }
+  var dots='';for(var d=0;d<S.round.length;d++)dots+='<span class="dot'+(d<S.q?' done':d===S.q?' now':'')+'"></span>';
+  return '<div class="bar"><button class="round" data-act="home" aria-label="לדף הבית">'+HOME+'</button>'+
+    (S.mode==='plain'||(S.mode==='tower'&&c.phase==='timing')?'':nqBtn(false))+
+    '<div class="dots" aria-label="שאלה '+(S.q+1)+' מתוך '+S.round.length+'">'+dots+'</div>'+
+    '<div class="pill" aria-label="גולים בסיבוב">'+BALL+'<b>'+S.stars+'</b></div></div>'+
+    '<section class="prompt t-'+m.c+'">'+prompt+(say?'<button class="round say" data-act="say" aria-label="להקשיב">'+SPK+'</button>':'')+'</section>'+
+    extra+(q?'<h2 class="q heb">'+q+'</h2>':'')+
+    '<div class="opts '+cols+'">'+opts+'</div>'+tip+
+    '<p class="fb heb" id="fb" aria-live="polite"></p><div id="fact" aria-live="polite"></div>';
+}
+function renderEnd(){
+  var colors=['#ffd200','#141414','#ffd200','#c99a00'],conf='';
+  for(var i=0;i<40;i++)conf+='<span style="left:'+(Math.random()*100).toFixed(1)+'%;background:'+pick(colors)+';animation-duration:'+(2.2+Math.random()*1.6).toFixed(2)+'s;animation-delay:'+(Math.random()*.8).toFixed(2)+'s"></span>';
+  var n=S.round.length,st='';for(var j=0;j<n;j++)st+=j<S.stars?BALL:BALL_EMPTY;
+  var ct='';
+  if(S.caught==='all')ct='<div class="catch t-y"><div class="ce">🏆</div><div class="cn heb">'+esc(playerName())+', הָאַלְבּוֹם מָלֵא!</div><div class="ct heb">אַתָּה אַלּוּף אֲמִתִּי · '+GRADE_LABEL+'</div></div>';
+  else if(S.caught)ct='<div class="catch t-y"><div class="ce">'+S.caught[2]+'</div><div class="cn heb">קְלָף חָדָשׁ: '+T(S.caught[1])+'!</div><div class="ct heb">'+T(S.caught[3])+' · נִכְנַס לָאַלְבּוֹם שֶׁל '+esc(playerName())+' ('+GRADE_LABEL+')</div></div>';
+  else ct='<p class="tip heb">עוֹד קְצָת! בַּסִּבּוּב הַבָּא, עִם עוֹד גּוֹלִים, תְּקַבֵּל קְלָף חָדָשׁ</p>';
+  return '<div class="confetti" aria-hidden="true">'+conf+'</div>'+
+    '<section class="end"><h1 class="heb">שְׁרִיקַת סִיּוּם!<br>כָּל הַכָּבוֹד, '+esc(playerName())+' ⚽</h1>'+
+    '<div class="balls" aria-label="'+S.stars+' גולים מתוך '+n+'">'+st+'</div>'+
+    '<p class="score heb">'+S.stars+' גּוֹלִים מִתּוֹךְ '+n+' · '+GRADE_LABEL+'</p>'+ct+
+    '<div class="row"><button class="btn primary heb" data-act="again">עוֹד מִשְׂחָק</button><button class="btn heb" data-act="home">הַבַּיְתָה</button></div></section>';
+}
+function renderDex(){
+  var cards=CARDS.map(function(d){
+    var has=S.cards.indexOf(d[0])>-1;
+    return '<div class="card'+(has?' t-y':' no')+'"><span class="ce">'+(has?d[2]:'❔')+'</span><span class="cn heb">'+(has?T(d[1]):'???')+'</span>'+(has?'<span class="cs heb">'+T(d[3])+'</span>':'')+'</div>';
+  }).join('');
+  return '<div class="bar"><button class="round" data-act="home" aria-label="לדף הבית">'+HOME+'</button><h2 class="bt heb">הָאַלְבּוֹם שֶׁל '+esc(playerName())+' · '+GRADE_LABEL+'</h2><span style="width:52px"></span></div>'+
+    '<p class="q heb">'+S.cards.length+' מִתּוֹךְ '+CARDS.length+' קְלָפִים</p>'+
+    '<div class="coll">'+cards+'</div>'+
+    '<p class="tip heb">מְסַיְּמִים סִבּוּב עִם הַרְבֵּה גּוֹלִים וּמְקַבְּלִים קְלָף חָדָשׁ!</p>';
+}
+function renderSettings(){
+  var rows=Object.keys(MODES).map(function(k){
+    var s=S.stats[k]||[0,0],pct=s[0]?Math.round(100*s[1]/s[0]):0;
+    var txt=k==='tower'?(s[0]+' משפטים'):(s[0]?pct+'% בניסיון ראשון · '+s[0]+' שאלות':'עוד לא שיחק');
+    return '<tr><td>'+MODES[k].title.replace(/[֑-ׇ]/g,'')+(k!=='tower'&&s[0]?'<div class="meter"><i style="width:'+pct+'%"></i></div>':'')+'</td><td>'+txt+'</td></tr>';
+  }).join('');
+  var fs=[[1200,'מהיר'],[2000,'רגיל'],[3500,'איטי']].map(function(o){return '<button data-act="fspeed" data-v="'+o[0]+'" aria-pressed="'+(S.flash===o[0])+'">'+o[1]+'</button>';}).join('');
+  return '<div class="bar"><button class="round" data-act="home" aria-label="לדף הבית">'+HOME+'</button><h2 class="bt">למבוגרים <span class="badge">'+GRADE_LABEL+'</span></h2><span style="width:52px"></span></div>'+
+    '<section class="panel"><h3>שם השחקן <span class="badge">'+GRADE_LABEL+'</span></h3>'+
+    '<p>השם מלווה את המסכים, הברכות והאלבום. נתוני '+GRADE_LABEL+' נשמרים בנפרד מנתוני כיתה ד׳.</p>'+
+    '<div class="input-row"><input class="name-input heb" id="settingsName" type="text" maxlength="24" value="'+esc(S.playerName)+'" placeholder="הכנס שם"><button class="small" data-act="saveName">שמור שם</button></div>'+
+    '<p id="nameSavedMsg" aria-live="polite"></p></section>'+
+    '<section class="panel"><h3>ההתקדמות של '+esc(playerName())+' <span class="badge">'+GRADE_LABEL+'</span></h3><table class="prog">'+rows+'</table></section>'+
+    '<section class="panel"><h3>ניקוד</h3><p>הכפתור <b>אָ / א</b> מדליק ומכבה ניקוד בכל המשחקים. השיאים ב"התקפה מתפרצת" נשמרים בנפרד לכל מצב ניקוד.</p><div class="row">'+nqBtn(true)+'</div></section>'+
+    '<section class="panel"><h3>מהירות "העיניים של השוער"</h3><p>כמה זמן המילה מוצגת לפני שהיא נעלמת.</p><div class="seg">'+fs+'</div></section>'+
+    '<section class="panel"><h3>איפוס נתוני '+GRADE_LABEL+'</h3><p>מחיקת הגולים, ההתקדמות, השיאים והאלבום של '+GRADE_LABEL+' במכשיר הזה בלבד (השם יישמר).</p><div class="row"><button class="small" data-act="reset">איפוס נתוני '+GRADE_LABEL+'</button></div></section>';
+}
+var $app=document.getElementById('app');
+function render(){
+  $app.innerHTML={home:renderHome,game:renderGame,end:renderEnd,settings:renderSettings,dex:renderDex}[S.screen]();
+}
+function go(screen){S.screen=screen;render();window.scrollTo(0,0);}
+
+$app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b)return;
+  var a=b.dataset.act;
+  if(S.showOnboarding&&a!=='saveOnboard')return;
+  var modal=document.getElementById('exitModal');
+  if(modal&&a!=='stay'&&a!=='leave')return;
+
+  if(a==='saveOnboard'){
+    var inp=document.getElementById('onboardName');
+    var val=cleanName(inp?inp.value:'')||'השחקן';
+    S.playerName=val;save('name',val);S.showOnboarding=false;render();
+  }
+  else if(a==='saveName'){
+    var sInp=document.getElementById('settingsName');
+    var sVal=cleanName(sInp?sInp.value:'')||'השחקן';
+    S.playerName=sVal;save('name',sVal);render();
+    var msg=document.getElementById('nameSavedMsg');if(msg)msg.textContent='השם עודכן ל־'+sVal+' ('+GRADE_LABEL+').';
+  }
+  else if(a==='mode'){startMode(b.dataset.mode);window.scrollTo(0,0);}
+  else if(a==='home'){
+    if(S.screen==='game')showConfirm();
+    else if(S.screen==='end')leaveGame();
+    else{hush();go('home');}
+  }
+  else if(a==='stay')hideConfirm();
+  else if(a==='leave')leaveGame();
+  else if(a==='ans')answer(+b.dataset.i,b);
+  else if(a==='next'){hush();next();}
+  else if(a==='tw')towerStep();
+  else if(a==='reshow'){S.cur.phase='show';render();afterRender();}
+  else if(a==='hint'){S.cur.hint=true;S.first=false;render();}
+  else if(a==='say')sayPrompt();
+  else if(a==='nq'){S.nq=!S.nq;save('nq',S.nq);render();}
+  else if(a==='dex')go('dex');
+  else if(a==='again'){startMode(S.mode);window.scrollTo(0,0);}
+  else if(a==='sound'){S.sound=!S.sound;save('sound',S.sound);render();if(S.sound)whistle([[0,.18]]);}
+  else if(a==='settings')go('settings');
+  else if(a==='fspeed'){S.flash=+b.dataset.v;save('flash',S.flash);render();}
+  else if(a==='test')speak('שָׁלוֹם '+playerName()+', בּוֹא נִקְרָא בְּכִתָּה ה׳');
+  else if(a==='reset'){
+    if(window.confirm('למחוק את כל ההתקדמות והאלבום של '+GRADE_LABEL+' במכשיר הזה?')){
+      S.total=0;S.stats={};S.best={};S.cards=[];save('total',0);save('stats',{});save('best',{});save('cards',[]);render();
+    }
+  }
+});
+render();
+})();
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+</script>
+</body></html>
